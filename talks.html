@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Presentations — Guilherme Junqueira</title>
 <script src="site/theme-init.js?v=20260707"></script>
-<link rel="stylesheet" href="site/styles.css?v=20261125c" />
+<link rel="stylesheet" href="site/styles.css?v=20261128q" />
 <link rel="icon" type="image/png" sizes="32x32" href="site/assets/favicon-32.png?v=20260707" />
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY28WWYZXQ"></script>
@@ -21,7 +21,7 @@
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="site/data.js?v=20261125g"></script>
+<script src="site/data.js?v=20261128o"></script>
 <script type="text/babel" src="site/layout.jsx?v=20260707"></script>
 <script type="text/babel" data-presets="react">
   const D = window.SITE_DATA;
@@ -270,24 +270,23 @@
       return a.venue.localeCompare(b.venue);
     })]));
 
+    const videoFor = (t) => (D.videos || []).find(v => v.year === t.year && (t.venue || '').toLowerCase().includes(v.title.toLowerCase()));
+    React.useEffect(() => {
+      const go = () => {
+        const id = decodeURIComponent((location.hash || '').slice(1)); if (!id) return;
+        const el = document.getElementById(id); if (!el) return;
+        window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90);
+      };
+      const t1 = setTimeout(go, 60), t2 = setTimeout(go, 500);
+      window.addEventListener('hashchange', go);
+      return () => { clearTimeout(t1); clearTimeout(t2); window.removeEventListener('hashchange', go); };
+    }, []);
+
     return (
       <Layout active="talks">
         <p className="cl-intro">
-          Recorded presentations, a full list of <a href="#all-talks">conference and seminar presentations</a> of my work, and the papers I have <a href="#discussions">discussed</a>. For presentations by paper, see <a href="research.html">Research</a>.
+          A list of <a href="#all-talks">conference and seminar presentations</a> of my work, <a href="#recorded">recorded presentations</a>, and the papers I have <a href="#discussions">discussed</a>. For presentations by paper, see <a href="research.html">Research</a>.
         </p>
-
-        <h2 className="cl-section-h" id="recorded">Recorded Presentations</h2>
-        <div className="cl-videos">
-          {D.videos.map((v,i) => (
-            <a key={i} href={v.url} target="_blank" rel="noopener" className="card">
-              <VideoThumb url={v.url} />
-              <div className="meta">
-                <div className="ttl">{v.title} ({v.year})</div>
-                <div className="sub">Paper: {v.paper}</div>
-              </div>
-            </a>
-          ))}
-        </div>
 
         <h2 className="cl-section-h" id="all-talks">Presentations</h2>
         <p className="sans" style={{fontSize:13, color:'var(--ink-3)', marginTop:-6, marginBottom:18}}>
@@ -311,6 +310,7 @@
                           {t.url ? <a href={t.url} target="_blank" rel="noopener">{renderVenue(t.venue)}</a> : renderVenue(t.venue)}
                           {t.count > 1 && <span className="cl-mult"> ({t.count} Papers)</span>}
                           {t.byCoauthor && <span className="cl-co">*</span>}
+                          {videoFor(t) && <a className="cl-vid" href={videoFor(t).url} target="_blank" rel="noopener">Video</a>}
                         </span>
                         {getLoc(t.venue, t.year) && <span className="cl-loc">{getLoc(t.venue, t.year)}</span>}
                       </li>
@@ -337,6 +337,19 @@
             </div>
           );
         })}
+
+        <h2 className="cl-section-h" id="recorded">Recorded Presentations</h2>
+        <div className="cl-videos">
+          {D.videos.map((v,i) => (
+            <a key={i} href={v.url} target="_blank" rel="noopener" className="card">
+              <VideoThumb url={v.url} />
+              <div className="meta">
+                <div className="ttl">{v.title} ({v.year})</div>
+                <div className="sub">Paper: {v.paper}</div>
+              </div>
+            </a>
+          ))}
+        </div>
 
         <h2 className="cl-section-h" id="discussions">Discussions &amp; Service</h2>
         <div className="cl-subgroup">

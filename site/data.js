@@ -24,12 +24,16 @@ window.SITE_DATA = {
   publications: [
     {
       n: 1,
-      figure: { title: "VC Reached 86 New Metro Areas After the 2009–2010 QSBS Reforms", src: "site/assets/figs/fig-democratizing-vc.png?v=20261125c" },
+      figure: { title: "The QSBS Tax Subsidy Expansion Caused VC to Reach Previously Unserved Metro Areas", src: "site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" },
       title: "Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing",
       url: "https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing",
       versions: [
         { name: "SSRN", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7687918", primary: true, pdf: false },
         { name: "NBER WP", url: "https://www.nber.org/papers/w36039", primary: true, pdf: false },
+      ],
+      coverage: [
+        { name: "Brookings' Hutchins Roundup", url: "https://www.brookings.edu/centers/the-hutchins-center-on-fiscal-and-monetary-policy/the-hutchins-roundup/" },
+        { name: "TaxSpoc", url: "https://taxspoc.com/news/3029d88b-8205-47d2-8318-c002dfa11a25" },
       ],
       coauthors: [{ name: "Murillo Campello", url: "https://murillocampello.com/" }],
       bibtex: `@inbook{campello2026democratizing,
@@ -110,6 +114,7 @@ window.SITE_DATA = {
         { name: "NBER Economic Analysis of Business Taxation, Spring 2025*", url: "https://www.nber.org/conferences/economic-analysis-business-taxation-spring-2025" },
         { name: "CenTax Workshop on Capital Gains Tax at LSE 2026", url: "https://www.lse.ac.uk/international-inequalities/research/wealth-elites-and-tax-justice/centax" },
         { name: "CESifo Area Conference on Public Economics 2026", url: "https://www.cesifo.org/en/events/2026/cesifo-area-conference-public-economics-2026" },
+        { name: "BDI–EIEF–CEPR Conference on Finance and Innovation 2026", url: "https://cepr.org/events/bank-italycepreief-conference-innovation-and-finance" },
         { name: "LBS Private Capital Symposium 2025", url: "https://drive.google.com/file/d/1-sO1gMD8QtmN0qakvzS66MGGKq0BkfJH/view" },
       ],
       conferences: [
@@ -161,7 +166,7 @@ window.SITE_DATA = {
     },
     {
       n: 3,
-      figure: { title: "Cash Transfers Increase Entry into Entrepreneurship", src: "site/assets/figs/fig-safety-net.png?v=20261125c" },
+      figure: { title: "Entrepreneurship Builds Human Capital for Cash Transfer Program Beneficiaries", src: "site/assets/figs/fig-safety-net-wages-v2.png?v=20261128j" },
       title: "Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program",
       url: "https://www.dropbox.com/scl/fi/4fdi4dajpb2354gxyviv7/Entrepreneurship_on_a_Safety_Net.pdf?rlkey=kheavu51lzb3zu78iu5rbqau9&st=e8of9q5y&dl=0",
       versions: [
@@ -189,9 +194,12 @@ window.SITE_DATA = {
         { name: "Labor & Finance Conference, Fall 2026", url: "https://www.ssrn.com/index.cfm/en/janda/announcement/?id=19234" },
         { name: "ESADE Entrepreneurial Finance Conference 2027*", url: "https://form.jotform.com/261373711218352" },
         { name: "CEPR Development Economics Symposium 2026", url: "https://cepr.org/events/event-series/development-economics-symposium/cepr-development-economics-joint-tcd-2026-1" },
+        { name: "CEPR Summer Conference on Financial Intermediation and Corporate Finance 2026*", url: "https://cepr.org/events/8th-summer-conference-financial-intermediation-and-corporate-finance" },
         { name: "RAPS/RCFS Europe Conference 2026*", url: "https://sfs.org/raps-rcfs-europe-conference-2026/" },
         { name: "University of Washington 7th Finance Conference 2026*", url: "https://foster.uw.edu/faculty-research/academic-departments/finance-and-business-economics/summer-finance-conference/" },
         { name: "Society of Labor Economists (SOLE) Meeting 2026", url: "https://www.sole-jole.org/index.php?option=com_content&view=article&id=147:sole-2026-submissions-now-open&catid=23:latest-news" },
+        { name: "NFA Conference 2026", url: "https://northernfinanceassociation.org/" },
+        { name: "Inaugural Rutgers Finance Research Conference 2026*", url: "https://www.business.rutgers.edu/finance-research-conference" },
         { name: "HEC Paris Entrepreneurship Workshop 2025", url: "https://hecparisentrepreneurship.github.io/" },
       ],
       conferences: [
@@ -230,7 +238,7 @@ window.SITE_DATA = {
     },
     {
       n: 4,
-      figure: { title: "Winning a Home Deters Entrepreneurship", src: "site/assets/figs/fig-homeownership.png?v=20261125c" },
+      figure: { title: "Winning a Home Deters Entrepreneurship Among First-Time Homeowners", src: "site/assets/figs/fig-homeownership-v2.png?v=20261128k" },
       title: "Homeownership Hinders Entrepreneurship: Evidence from a Housing Lottery",
       url: "#",
       coauthors: [
