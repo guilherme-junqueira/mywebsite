@@ -9,7 +9,8 @@ window.SITE_DATA = {
   twitter: "https://x.com/_GJunqueira",
   twitterHandle: "_GJunqueira",
   linkedin: "https://www.linkedin.com/in/guilhermejunqueira/",
-  scholar: "#",
+  scholar: "https://scholar.google.com/citations?user=F6v3Lo8AAAAJ&hl=en",
+  nberPage: "https://www.nber.org/people/guilherme_junqueira?page=1&perPage=50",
   office: "Stuzin Hall, Office 311",
   officeAddress: "1454 Union Rd, Gainesville, FL 32611",
   visiting: [
