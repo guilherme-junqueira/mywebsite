@@ -25,7 +25,7 @@ window.SITE_DATA = {
   publications: [
     {
       n: 1,
-      figure: { title: "The QSBS Tax Subsidy Expansion Caused VC to Reach Previously Unserved Metro Areas", src: "site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" },
+      figure: { title: "The 2009–2010 QSBS Tax Subsidy Expansion Caused VC to Reach Previously Unserved Metro Areas", src: "site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" },
       title: "Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing",
       url: "https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing",
       versions: [
