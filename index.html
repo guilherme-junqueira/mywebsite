@@ -1,13 +1,487 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Guilherme Junqueira</title>
-<script src="site/theme-init.js?v=20260707"></script>
-<link rel="stylesheet" href="site/styles.css?v=20261129i" />
-<link rel="icon" type="image/png" sizes="32x32" href="site/assets/favicon-32.png?v=20260707" />
-<link rel="apple-touch-icon" sizes="180x180" href="site/assets/favicon-180.png?v=20260707" />
+<meta name="description" content="Guilherme Junqueira is a Finance PhD candidate at the University of Florida. Research on private capital, entrepreneurship, and innovation.">
+<link rel="icon" type="image/png" sizes="32x32" href="site/assets/favicon-32.png?v=20260707">
+<link rel="apple-touch-icon" sizes="180x180" href="site/assets/favicon-180.png?v=20260707">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:#fff}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.page{--bg:#fff;--tile:#f5f5f7;--fg:#1d1d1f;--fg2:#424245;--fg3:#6e6e73;--rule:#d2d2d7;--blue:#0066cc;--btn:#0071e3;position:relative;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* "Font" in Tweaks. Gothic A1 is the face of thomas-rauter.com: "use the same font as this website that i just
+   sent" (2026-12-12 22:38). The five weights sit beside the page as files (site/assets/fonts, with the SIL Open Font
+   License they come under), because the editor's own list of web fonts does not carry this family. As on that site,
+   running text is light (300) and names and titles are bold. The face has no italic, so the browser slants it. Its
+   hyphen and its asterisk are wide and sit low in English text, so those two signs come from the next font. */
+@font-face{font-family:"Gothic A1";font-style:normal;font-weight:300;font-display:swap;src:url(site/assets/fonts/gothic-a1-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-0029,U+002B-002C,U+002E-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Gothic A1";font-style:normal;font-weight:400;font-display:swap;src:url(site/assets/fonts/gothic-a1-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-0029,U+002B-002C,U+002E-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Gothic A1";font-style:normal;font-weight:500;font-display:swap;src:url(site/assets/fonts/gothic-a1-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-0029,U+002B-002C,U+002E-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Gothic A1";font-style:normal;font-weight:600;font-display:swap;src:url(site/assets/fonts/gothic-a1-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-0029,U+002B-002C,U+002E-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Gothic A1";font-style:normal;font-weight:700;font-display:swap;src:url(site/assets/fonts/gothic-a1-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-0029,U+002B-002C,U+002E-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.page[data-font="gothic"]{font-family:"Gothic A1","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:300;font-synthesis:style}
+.page[data-font="gothic"] .hero h1{letter-spacing:-0.012em}
+/* gray text is small here, so it keeps the regular weight */
+.page[data-font="gothic"] .card-s,
+.page[data-font="gothic"] .rec-also,
+.page[data-font="gothic"] .fn,
+.page[data-font="gothic"] .p-by,
+.page[data-font="gothic"] .p-venue,
+.page[data-font="gothic"] .p-note,
+.page[data-font="gothic"] .p-marks,
+.page[data-font="gothic"] .pa,
+.page[data-font="gothic"] .dl .d-s,
+.page[data-font="gothic"] .fig-c,
+.page[data-font="gothic"] .news .d,
+.page[data-font="gothic"] .foot,
+.page[data-font="gothic"][data-vid="light"] .vid-t,
+.page[data-font="gothic"][data-cols="side"] .bg-s{font-weight:400}
+.page a{color:var(--blue);text-decoration:none;text-decoration-thickness:1px;text-underline-offset:3px}
+.page a:hover{text-decoration-line:underline}
+.page a:focus-visible,.page button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.go::after{content:"\203A";display:inline-block;margin-left:.3em}
+.only-d{display:none}
+
+/* bar at the top */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.1)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:980px;height:44px;margin:0 auto;padding:0 20px}
+.page .nav-name{display:none;font-size:14px;font-weight:600;letter-spacing:-0.01em;color:var(--fg)}
+.nav-links{display:flex;flex:1;align-items:center;gap:18px;margin:0;padding:0;list-style:none;font-size:14px}
+.nav-links li:last-child{margin-left:auto}
+.page .nav-links a{color:#424245}
+.page .nav-links a:hover{color:#000;text-decoration-line:none}
+.page .nav-links .pill{display:inline-block;padding:4px 13px;border-radius:980px;background:var(--fg);font-size:12px;font-weight:600;color:#fff}
+.page .nav-links .pill:hover{background:#000;color:#fff}
+
+/* the opening: name and portrait side by side, the links, then who he is */
+.hero{padding:22px 0 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:16px;align-items:center}
+.hero-text{display:contents}
+.hero h1{margin:0;font-size:32px;line-height:1.06;font-weight:700;letter-spacing:-0.028em}
+.hero-pic{grid-column:2;grid-row:1;display:block;width:84px;height:105px;border-radius:14px;object-fit:cover;object-position:50% 22%;background:var(--tile)}
+.hero-role,.hero-areas,.hero-bio,.cta{grid-column:1/-1}
+.hero-role{margin:12px 0 0;font-size:17px;line-height:1.3}
+.hero-role span{display:block}
+.hero-role .sep{display:none}
+.hero-areas{margin:10px 0 0;font-size:16px;line-height:1.35;color:var(--fg)}
+.ha-l{display:block;margin:0 0 1px;font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.ha-v{font-weight:600;letter-spacing:-0.005em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 0;font-size:15px}
+.page .btn{display:inline-block;padding:7px 17px;border-radius:980px;background:var(--btn);font-weight:500;color:#fff}
+.page .btn:hover{filter:brightness(1.08);text-decoration-line:none}
+.hero-bio{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--fg2)}
+.page .hero-bio a,.page .bio-main a{color:var(--fg);text-decoration-line:underline;text-decoration-color:#b9b9c0}
+.page .hero-bio a:hover,.page .bio-main a:hover{text-decoration-color:var(--fg)}
+.bio-main,.bar-more,.cta-l,.cta-ad,.em-s{display:none}
+/* "About Me" above the bio, in the manner of a section title without the rule */
+.sec-h.bio-h{grid-column:1/-1;margin-top:18px}
+.bio-h + .hero-bio{margin-top:6px}
+.sec-h.bio-h--main{display:none}
+
+/* sections: a rule, then a small title */
+.sec{padding-top:30px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin:0 0 12px;padding-top:11px;border-top:1.5px solid var(--fg)}
+.sec-h{margin:0;font-size:12px;line-height:1.35;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.sec-h::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--blue)}
+.sec-more{font-size:13.5px}
+
+/* one grid: thirds and quarters on a computer */
+.g{display:grid;gap:10px}
+.tile{position:relative;display:flex;min-width:0;overflow:hidden;border-radius:14px;background:var(--tile)}
+.page a.tile{color:var(--fg)}
+.page a.tile:hover{text-decoration-line:none}
+
+/* recognition: four pictures of one size, each with a two-line caption */
+.g--rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{flex-direction:column}
+.card-img{position:relative;display:block;flex:none;aspect-ratio:3/2;overflow:hidden}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .5s ease}
+.page a.card:hover img{transform:scale(1.03)}
+.card-cap{display:block;flex:1 1 auto;padding:9px 12px 12px}
+.card-t{display:block;font-size:14px;line-height:1.22;font-weight:600;letter-spacing:-0.005em;text-wrap:balance}
+.card-s{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--fg3)}
+/* a screenshot lies on the card like a sheet of paper */
+.snap{background:#e8e8ed}
+.snap img,.sheet{position:absolute;inset:10% 8% 0 8%;width:84%;height:90%;border-radius:5px 5px 0 0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.1);transition:transform .35s ease}
+.snap img{object-position:50% 0}
+.page a.card:hover .snap img,.page a.card:hover .sheet{transform:translateY(-3px)}
+/* until the screenshot is added: an empty sheet, marked as such */
+.sheet{display:block;padding:1.7em 1.8em 0;overflow:hidden;font-size:5.5px}
+.sk{display:block;height:.8em;margin:0 0 .9em;border-radius:.4em;background:#ececf0}
+.sk-h{height:1.7em;margin-bottom:.8em;background:#d6d6dc}
+.sk-hl{background:#ffe7a0}
+.sk-gap{height:.5em;background:none}
+.sk-w100{width:100%}.sk-w80{width:80%}.sk-w70{width:70%}.sk-w60{width:60%}.sk-w50{width:50%}
+.sheet-tag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 9px;border-radius:980px;background:rgba(29,29,31,.8);font-size:10px;line-height:1.3;font-weight:600;white-space:nowrap;color:#fff}
+.rec-also{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--fg3)}
+.page[data-rec="compact"] .g--rec{grid-template-columns:minmax(0,1fr);gap:10px}
+.page[data-rec="compact"] .card{flex-direction:row;align-items:center;overflow:visible;border-radius:0;background:none}
+.page[data-rec="compact"] .card-img{flex:0 0 84px;border-radius:9px;background:var(--tile)}
+.page[data-rec="compact"] .card-img.snap{background:#e8e8ed}
+.page[data-rec="compact"] .snap img,.page[data-rec="compact"] .sheet{border-radius:3px 3px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.1)}
+.page[data-rec="compact"] .card-cap{flex:1 1 auto;min-width:0;padding:0 0 0 12px}
+.page[data-rec="compact"] .card-s{font-size:12.5px}
+.page .rec-also a{color:var(--fg2);text-decoration-line:underline;text-decoration-color:#b9b9c0}
+.page .rec-also a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+
+/* research: three lines per paper */
+.grp{margin-top:20px}
+.sec-head + .grp{margin-top:0}
+.grp-h{margin:0;padding:0 0 8px;font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.fn{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--fg3)}
+.p{padding:12px 0 8px;border-top:1px solid var(--rule)}
+.p-main{min-width:0}
+.p h3{margin:0;font-size:16px;line-height:1.3;font-weight:400;text-wrap:pretty}
+.page .p h3 a{color:inherit}
+.page .p h3 a:hover{text-decoration-line:none}
+.page .p h3 a:hover .t1,.page .p h3 a:hover .t2{color:var(--blue)}
+.t1{font-weight:600;letter-spacing:-0.01em}
+.t2{font-weight:600;letter-spacing:-0.01em}
+.p-by,.p-venue,.p-note,.p-marks{margin:0;font-size:14px;line-height:1.45;color:var(--fg3)}
+.p-by{margin-top:3px}
+.p-venue{color:var(--fg2)}
+/* the key marks first, then the top venues, on one line */
+.p-marks{margin-top:3px;color:var(--fg2)}
+.p-marks .hi{font-weight:400;color:var(--fg)}
+.page .p-marks .hi a{text-decoration-line:underline;text-decoration-color:#b9b9c0}
+.page .p-marks .hi a:hover{text-decoration-color:var(--blue)}
+.p-marks + .p-marks{margin-top:1px}
+.pa{color:var(--fg3)}
+.hi{color:var(--fg)}
+.dot{font-weight:400;color:var(--fg3)}
+.nw{white-space:nowrap}
+.page .p-by a,.page .p-marks a,.page .panel a,.page .news a{color:inherit}
+.page .news a{text-decoration-line:underline;text-decoration-color:#b9b9c0}
+.page .p-by a:hover,.page .p-marks a:hover,.page .panel a:hover,.page .news a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.p-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:2px 0 0;font-size:14px}
+.p-links a,.tg{display:inline-block;padding:5px 0}
+.tg{margin:0;border:0;background:none;font:inherit;color:var(--fg2);cursor:pointer;-webkit-appearance:none;appearance:none;text-decoration-thickness:1px;text-underline-offset:3px}
+.tg:hover{color:var(--fg);text-decoration-line:underline}
+.tg::after{content:"";display:inline-block;width:.4em;height:.4em;margin-left:.42em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.2em) rotate(45deg);transition:transform .18s ease}
+.tg[aria-expanded="true"]::after{transform:translateY(.05em) rotate(225deg)}
+.tg-in{padding:0;white-space:nowrap;color:var(--blue)}
+.tg-in:hover{color:var(--blue)}
+.tg-in::after{content:none}
+/* the button under the videos that opens every presentation */
+.all-btn{margin:10px 0 0}
+.all-btn + .panel + .all-btn,.all-btn + .all-btn{margin-top:8px}
+.tg-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:8px 16px;border:1px solid var(--rule);border-radius:980px;background:var(--bg);font-size:13.5px;line-height:1.3;font-weight:500;color:var(--fg)}
+.tg-btn:hover{border-color:var(--fg3);text-decoration-line:none}
+.page .tg-btn:focus-visible{border-radius:980px}
+.p--sm h3{font-size:15.5px}
+.thumb{display:none}
+
+/* abstract, the list of presentations and the details open in place */
+.panel{margin:8px 0 6px;padding:14px 16px;border-radius:14px;background:var(--tile);font-size:14px;line-height:1.5;color:var(--fg2);animation:rise .2s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(-4px)}}
+.panel p{margin:0}
+.panel .fn{margin:10px 0 0}
+.kv{margin:0}
+.kv div{margin:0 0 10px}
+.kv div:last-child{margin-bottom:0}
+.kv dt{font-size:13px;line-height:1.3;font-weight:600;color:var(--fg)}
+.kv dd{margin:2px 0 0}
+/* lists of presentations: a line under each heading */
+.kv--pres div{margin-bottom:14px}
+.kv--pres dt{margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--fg)}
+.panel .sub{margin:9px 0 2px;font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3)}
+.panel dd .sub:first-child{margin-top:0}
+.panel--all{margin-top:10px}
+.panel--all .p-links{margin-top:8px}
+.pl{margin:0;padding:0 0 0 15px;list-style:disc}
+.pl li{margin:0 0 3px;padding-left:1px}
+.pl li::marker{color:var(--fg3)}
+.dl{margin:0;padding:0;list-style:none}
+.dl li{margin:0 0 9px}
+.dl li:last-child{margin-bottom:0}
+.dl .d-t{display:block;color:var(--fg)}
+.dl .d-s{display:block;color:var(--fg3)}
+.page .panel a.vlink{color:var(--blue)}
+.fig{max-width:340px;margin:0 0 14px}
+.fig:last-child{margin-bottom:0}
+.fig-t{margin:0 0 8px;font-size:13px;line-height:1.35;font-weight:600;text-align:center;color:var(--fg);text-wrap:balance}
+.fig img{display:block;width:100%;height:auto;padding:8px;border-radius:10px;background:#fff}
+.fig-c{margin:8px 0 0;font-size:12.5px;line-height:1.4;font-style:italic;color:var(--fg3)}
+.copy{margin:0 0 0 4px;padding:2px 10px;border:1px solid #c7c7cc;border-radius:980px;background:#fff;font:inherit;font-size:12px;color:var(--fg);cursor:pointer}
+.copy:hover{border-color:var(--fg3)}
+.cite-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cite-b .copy{margin:0}
+
+/* presentations: who hosted the talk and the meeting on one line, then the paper */
+.vid{flex-direction:column;gap:3px;padding:12px 14px 13px;background:linear-gradient(118deg,#070b2c 0%,#0c1a63 52%,#2a36c9 135%)}
+.vid-src{display:block;padding-right:38px;font-size:13.5px;line-height:1.35;color:#fff}
+.vid-org{color:#fff}
+.vid-t{display:block;font-size:12.5px;line-height:1.35;color:#c3c9f2}
+.vid-play{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s ease}
+.vid-play svg{display:block;width:8px;height:10px;margin-left:2px;fill:#000}
+.vid:hover .vid-play{transform:scale(1.08)}
+
+/* news: the date, then the item, a hairline between items */
+.news{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:var(--fg2)}
+/* rows are set apart by space alone: "Service and News --> I don't like the lines used to separate these. look AI-ish" (2026-12-12 23:05) */
+.news li{margin:0;padding:6px 0}
+.news li:first-child{padding-top:0}
+.news + .news li:first-child{padding-top:6px}
+.news .d{display:block;font-size:12px;color:var(--fg3)}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;margin-top:40px;padding-top:10px;padding-bottom:24px;border-top:1.5px solid var(--fg);font-size:12.5px;line-height:1.35;color:var(--fg3)}
+.foot p{margin:0;padding:6px 0}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}
+.page .foot-links a{display:inline-block;padding:6px 0;color:#424245}
+
+/* ---------- the options of the Tweaks panel ---------- */
+.page[data-accent="cobalt"]{--blue:#1d4ed8;--btn:#1d4ed8}
+.page[data-accent="navy"]{--blue:#0b2a6f;--btn:#0b2a6f}
+.page[data-accent="black"]{--blue:#1d1d1f;--btn:#1d1d1f}
+.page[data-accent="black"] .p-links a,.page[data-accent="black"] .tg,.page[data-accent="black"] .cta a:not(.btn),.page[data-accent="black"] .sec-more,.page[data-accent="black"] .foot-links a{text-decoration-line:underline;text-decoration-color:#b9b9c0}
+.page[data-marks="accent"] .p-marks .hi{color:var(--blue)}
+.page[data-marks="bold"] .p-marks .hi{font-weight:600;color:var(--fg)}
+.page[data-marks="tags"] .p-marks .hi{display:inline-block;margin:0 6px 3px 0;padding:1px 9px;border-radius:980px;background:var(--tile);font-size:.92em;line-height:1.5}
+.page[data-marks="tags"] .p-marks .hi + .dot{display:none}
+.page[data-labels="plain"] .sec-h{font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-0.01em;text-transform:none}
+.page[data-labels="plain"] .sec-h::before{content:none}
+.page[data-labels="plain"] .grp-h{font-size:13.5px;letter-spacing:0;text-transform:none}
+.page[data-labels="plain"] .ha-l{font-size:13px;letter-spacing:0;text-transform:none}
+.page[data-labels="plain"] .panel .sub{font-size:12.5px;letter-spacing:0;text-transform:none}
+.page[data-accent="black"] .tg-btn{text-decoration-line:none}
+.page[data-vid="accent"] .vid{background:var(--btn)}
+.page[data-vid="black"] .vid{background:#1d1d1f}
+.page[data-vid="accent"] .vid-t{color:#fff}
+.page[data-vid="black"] .vid-t{color:#c7c7cc}
+.page[data-vid="light"] .vid{background:var(--tile)}
+.page[data-vid="light"] .vid-src,.page[data-vid="light"] .vid-org{color:var(--fg)}
+.page[data-vid="light"] .vid-t{color:var(--fg3)}
+.page[data-vid="light"] .vid-play{background:var(--fg)}
+.page[data-vid="light"] .vid-play svg{fill:#fff}
+.page[data-head="serif"] .hero h1,.page[data-head="serif"] .p h3{font-family:"Palatino Linotype",Palatino,"Book Antiqua","TeX Gyre Pagella","URW Palladio L",P052,Georgia,serif}
+.page[data-head="serif"] .hero h1{letter-spacing:-0.012em}
+.page[data-head="serif"] .t1,.page[data-head="serif"] .t2{font-weight:700;letter-spacing:0}
+.page[data-head="serif"][data-labels="plain"] .sec-h{font-family:"Palatino Linotype",Palatino,"Book Antiqua","TeX Gyre Pagella","URW Palladio L",P052,Georgia,serif;font-weight:700;letter-spacing:-0.005em}
+.page[data-figs="off"] .fig,.page[data-figs="off"] .fig-only{display:none}
+.page[data-bar="off"] .nav{display:none}
+.page[data-confs="off"] .hero-bio2{display:none}
+.page[data-bar="off"] .hero{padding-top:28px}
+.page[data-density="regular"] .hero-role{font-size:18px}
+.page[data-density="regular"] .hero-bio{font-size:16px}
+.page[data-density="regular"] .p{padding-top:15px;padding-bottom:11px}
+.page[data-density="regular"] .p h3{font-size:17px}
+.page[data-density="regular"] .p-by,.page[data-density="regular"] .p-venue,.page[data-density="regular"] .p-note,.page[data-density="regular"] .p-marks,.page[data-density="regular"] .p-links{font-size:15px}
+.page[data-density="regular"] .card-t{font-size:15px}
+.page[data-density="regular"] .news,.page[data-density="regular"] .panel{font-size:15px}
+
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel{animation:none}
+  .tg::after,.vid-play,.card-img img,.sheet{transition:none}
+}
+
+/* computer */
+/* A calmer view ("Essentials" in Tweaks), made after his friend's reaction of 2026-12-12: one column, Recognition as
+   text, one fact line per paper, and the rest of a paper behind "More". */
+.tg-more{display:none}
+.page[data-view="simple"] .tg-more{display:inline-block}
+.page[data-view="simple"] .hero-bio2,.page[data-view="simple"] .rec-also,.page[data-view="simple"] .card-img{display:none}
+.page[data-view="simple"] .card-cap{padding:0}
+.page[data-view="simple"] .card{background:none;border-radius:0;overflow:visible}
+.page[data-view="simple"] .g--rec{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.page[data-view="simple"] .p:not([data-full="on"]) .p-marks--hi ~ .p-marks,
+.page[data-view="simple"] .p:not([data-full="on"]) .p-venue ~ .p-marks,
+.page[data-view="simple"] .p--sm .p-marks,
+.page[data-view="simple"] .p:not([data-full="on"]) .p-links .tg:not(.tg-more),
+.page[data-view="simple"] .grp:has(.p--sm) > .fn{display:none}
+@media (min-width:760px){
+  .wrap,.nav-in{padding-left:22px;padding-right:22px}
+  .only-d{display:inline}
+  .only-p{display:none}
+  .page .nav-name{display:block}
+  .nav-links{flex:none;gap:24px;font-size:13px}
+  .nav-links li:last-child{margin-left:0}
+  .hero{padding:36px 0 0}
+  .hero-in{grid-template-columns:minmax(0,1fr) 168px;column-gap:56px;align-items:start}
+  .hero-text{display:block}
+  .hero h1{font-size:38px}
+  .hero-pic{width:168px;height:210px;border-radius:16px}
+  .hero-role{margin-top:10px}
+  .hero-role span,.hero-role .sep{display:inline}
+  .hero-areas{margin-top:8px;font-size:17px}
+  .ha-l{display:inline;margin:0 10px 0 0}
+  .hero-bio{max-width:640px}
+  .sec{padding-top:36px}
+  .sec-h{font-size:12.5px}
+  .g{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .g--rec{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .s3{grid-column:span 3}
+  .s4{grid-column:span 4}
+  .tile{border-radius:16px}
+  .card-cap{padding:10px 13px 13px}
+  .card-t{font-size:14.5px}
+  .card-s{font-size:13px}
+  .snap img,.sheet{border-radius:7px 7px 0 0}
+  .sheet{font-size:7px}
+  .sheet-tag{font-size:10.5px}
+  .grp{margin-top:24px}
+  .p{padding:13px 0 11px}
+  /* title, then the coauthors with the links at the right, then the marks and venues */
+  .p-main{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}
+  .p-main > *{flex:0 0 100%;order:2}
+  .p-main > h3{order:0}
+  .p-main > .p-by{flex:1 1 0;min-width:0;order:1}
+  .p-main > .p-links{flex:0 0 auto;order:1;flex-wrap:nowrap;margin:0;white-space:nowrap}
+  .p h3{font-size:16.5px}
+  .p--sm h3{font-size:15.5px}
+  .p-by,.p-venue,.p-note,.p-marks,.p-links{font-size:13.5px}
+  .p-links a,.p-links .tg{padding:0}
+  .nw-d{white-space:nowrap}
+  .panel--all .pl{column-count:3;column-gap:30px}
+  .panel--all .pl li{break-inside:avoid}
+  .tg-btn{display:inline-flex;width:auto}
+  .panel{padding:16px 20px;font-size:13.5px}
+  .page[data-figs="on"] .p{display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:40px}
+  .page[data-figs="on"] .p-main{grid-column:1}
+  .page[data-figs="on"] .thumb{display:block;grid-column:2;grid-row:1;align-self:start;width:128px;height:96px;margin:3px 0 0;padding:6px;border:0;border-radius:12px;background:var(--tile);cursor:pointer;transition:background .2s ease}
+  .page[data-figs="on"] .thumb:hover{background:#e8e8ed}
+  .thumb img{display:block;width:100%;height:100%;border-radius:7px;background:#fff;object-fit:contain}
+  .page[data-figs="on"] .panel{grid-column:1/-1}
+  .page[data-figs="on"] .panel--more.has-fig{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:start}
+  .page[data-figs="on"] .panel--more.has-fig .fig{order:2;max-width:none;margin:0}
+  .vid{padding:13px 15px 14px}
+  .vid-src{min-height:2.7em}
+  .news{font-size:13.5px}
+  .news li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px}
+  .news--svc li{grid-template-columns:176px minmax(0,1fr)}
+  .news .d{font-size:13.5px}
+  .foot{margin-top:48px}
+  .page[data-labels="plain"] .sec-h{font-size:19px}
+  .page[data-bar="off"] .hero{padding-top:44px}
+  .page[data-rec="compact"] .g--rec{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+  .page[data-rec="compact"] .g--rec .s3{grid-column:auto}
+  .page[data-density="regular"] .hero h1{font-size:44px}
+  .page[data-density="regular"] .p h3{font-size:18px}
+  .page[data-density="regular"] .news .d{font-size:15px}
+  .page[data-view="simple"] .wrap,.page[data-view="simple"] .nav-in{max-width:804px}
+  .page[data-view="simple"] .g--rec{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px}
+  .page[data-view="simple"] .g--rec .s3{grid-column:auto}
+}
+/* two columns after Recognition: research on the left, presentations and news on the right */
+@media (min-width:900px){
+  .hero-in{column-gap:72px}
+  .page[data-cols="2"][data-view="full"] .wrap,.page[data-cols="2"][data-view="full"] .nav-in{max-width:1112px}
+  .page[data-cols="2"][data-view="full"] main{display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,30.5%,326px);column-gap:clamp(36px,4.4vw,56px);align-items:start;max-width:1112px;margin:0 auto;padding:0 22px}
+  .page[data-cols="2"][data-view="full"] main .sec{max-width:none;margin:0;padding-left:0;padding-right:0}
+  .page[data-cols="2"][data-view="full"] .sec--rec{grid-column:1/-1}
+  .page[data-cols="2"][data-view="full"] .sec--research{grid-column:1;min-width:0}
+  .page[data-cols="2"][data-view="full"] .side{grid-column:2;min-width:0}
+  .page[data-cols="2"][data-view="full"] .sec--pres .g{grid-template-columns:minmax(0,1fr);gap:10px}
+  .page[data-cols="2"][data-view="full"] .sec--pres .s4{grid-column:auto}
+  .page[data-cols="2"][data-view="full"] .vid{padding:12px 14px 13px}
+  .page[data-cols="2"][data-view="full"] .vid-src{min-height:0}
+  .page[data-cols="2"][data-view="full"] .news li{display:block}
+  .page[data-cols="2"][data-view="full"] .news .d{font-size:12px}
+  .page[data-cols="2"][data-view="full"] .tg-btn{display:flex;width:100%}
+  .page[data-cols="2"][data-view="full"] .panel--all{max-height:520px;overflow:auto}
+  .page[data-cols="2"][data-view="full"] .panel--all .pl{column-count:1}
+  .page[data-cols="2"][data-view="full"] .panel--all .p-links{display:none}
+  .page[data-cols="2"][data-view="full"] .p{display:block}
+  .page[data-cols="2"][data-view="full"] .thumb{display:none}
+  .page[data-cols="2"][data-view="full"] .panel--more.has-fig{grid-template-columns:minmax(0,1fr) 220px;column-gap:24px}
+  .page[data-cols="2"][data-view="full"][data-density="regular"] .news .d{font-size:13px}
+  /* Left bar (Tweaks, Layout). He pointed to two sites on 2026-12-12 and prefers the second: thomas-rauter.com
+     ("website above i like even more than coloneli~s", with "too much in the left bar..." about the bar that held
+     six groups). That site: the name and the title at the top left, then a narrow column with a large portrait and
+     three short groups of links (contact, CV, research links), and at the right one wide column with the bio and
+     the papers. The bar here holds the same kind of thing and nothing else: name, role, portrait, CV, research
+     areas, contact. Everything else sits in the right column in its usual order. "Left bar" in Tweaks can move
+     Recognition into the bar as four text entries (.bar-more). */
+  .page[data-cols="side"] .shell{display:grid;grid-template-columns:232px minmax(0,760px);column-gap:64px;justify-content:center;align-items:start;padding:0 28px}
+  .page[data-cols="side"] .shell .wrap{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .page[data-cols="side"] .nav-in{max-width:1112px;padding-left:28px;padding-right:28px}
+  .page[data-cols="side"] .hero{grid-column:1;grid-row:1 / span 2;padding:36px 0 28px}
+  .page[data-cols="side"] main{grid-column:2;grid-row:1}
+  .page[data-cols="side"] .shell > footer{grid-column:2;grid-row:2}
+  .page[data-cols="side"] .hero-in{display:flex;flex-direction:column;align-items:flex-start}
+  .page[data-cols="side"] .hero-text,.page[data-cols="side"] .cta{display:contents}
+  /* the name and the role run on one line each, past the edge of the bar, like a heading of the page */
+  .page[data-cols="side"] .hero h1{font-size:26px;line-height:1.15;white-space:nowrap}
+  .page[data-cols="side"] .hero-role{margin-top:4px;font-size:15.5px;line-height:1.35;white-space:nowrap;color:var(--fg2)}
+  .page[data-cols="side"] .hero-role span,.page[data-cols="side"] .hero-role .sep{display:inline}
+  .page[data-cols="side"] .hero-pic{order:1;width:232px;height:290px;margin:22px 0 0}
+  .page[data-cols="side"] .cta .btn{order:2;margin:18px 0 0;font-size:14.5px}
+  .page[data-cols="side"] .hero-areas{order:3;font-size:14.5px;line-height:1.45}
+  .page[data-cols="side"] .cta-l{order:4;display:block}
+  .page[data-cols="side"] .cta > a:not(.btn){order:5;margin-top:5px;font-size:13.5px;line-height:1.4}
+  .page[data-cols="side"] .cta > a:not(.btn):not([href^="mailto:"]){display:none}
+  .page[data-cols="side"] .em-s{display:none}
+  .page[data-cols="side"] .em-f{display:inline}
+  .page[data-cols="side"] .cta-ad{order:5;display:block;margin-top:5px;font-size:13.5px;line-height:1.4;color:var(--fg3)}
+  .page[data-cols="side"] .hero-bio{display:none}
+  /* the bio starts level with the top of the portrait */
+  .page[data-cols="side"] .bio-main{display:block;max-width:660px;margin:0;padding-top:8px;font-size:15.5px;line-height:1.55;color:var(--fg2)}
+  .page[data-cols="side"] .hero .bio-h{display:none}
+  .page[data-cols="side"] .sec-h.bio-h--main{display:block;margin:0;padding-top:108px}
+  .page[data-cols="side"] .sec--rec{padding-top:26px}
+  .page[data-cols="side"][data-view="full"] .g--rec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page[data-cols="side"][data-view="full"] .g--rec .s3{grid-column:auto}
+  /* the groups of the bar: a hairline, a small label, plain lines */
+  .page[data-cols="side"] .hero-areas,.page[data-cols="side"] .cta-l,.page[data-cols="side"] .bg{align-self:stretch;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+  .page[data-cols="side"] .ha-l,.page[data-cols="side"] .cta-l,.page[data-cols="side"] .bg-l{margin-bottom:0;font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+  .page[data-cols="side"] .ha-l{margin-bottom:6px}
+  .page[data-cols="side"] .cta-l{padding-bottom:2px}
+  .page[data-cols="side"] .bg-l{margin:0 0 7px}
+  .page[data-cols="side"] .ha-i{display:block}
+  .page[data-cols="side"] .hero-areas .dot{display:none}
+  /* "Left bar" in Tweaks, "With recognition": the four entries as text in the bar, and no Recognition section at the right */
+  .page[data-cols="side"] .bar-more{display:block}
+  .page[data-cols="side"] .bar-more .bg--rec{display:none}
+  .page[data-cols="side"][data-side="rec"] .bar-more .bg--rec{display:block}
+  .page[data-cols="side"][data-side="rec"] main > .sec--rec{display:none}
+  .page[data-cols="side"] .bg-ul{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.4;color:var(--fg)}
+  .page[data-cols="side"] .bg-ul li{margin:0 0 9px}
+  .page[data-cols="side"] .bg-ul li:last-child{margin-bottom:0}
+  .page[data-cols="side"] .bg-t{display:block;font-weight:500}
+  .page[data-cols="side"] .bg-s{display:block;font-size:12.5px;line-height:1.4;color:var(--fg3)}
+  .page[data-cols="side"] a.bg-a{display:block;color:var(--fg)}
+  .page[data-cols="side"] a.bg-a:hover{text-decoration-line:none}
+  .page[data-cols="side"] a.bg-a .bg-t{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#b9b9c0}
+  .page[data-cols="side"] a.bg-a:hover .bg-t{color:var(--blue);text-decoration-color:var(--blue)}
+  .page[data-cols="side"] .bar-more .rec-also{margin:10px 0 0;font-size:12.5px;line-height:1.4}
+}
+/* four across when the page is wide enough */
+@media (min-width:1040px){
+  .page[data-rec="compact"] .g--rec{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px}
+}
+/* Title strength. "strong" and "max" make the section titles, the titles of the groups under them,
+   the labels of the left bar and the headings of the opened lists heavier. "quiet" leaves them as they were. */
+.page[data-titles="strong"][data-labels="plain"] .sec-h,.page[data-titles="max"][data-labels="plain"] .sec-h{font-weight:700}
+.page[data-titles="strong"][data-labels="plain"] .sec-h{font-size:19px}
+.page[data-titles="max"][data-labels="plain"] .sec-h{font-size:21px}
+.page[data-titles="strong"] .grp-h,.page[data-titles="max"] .grp-h{font-weight:700}
+.page[data-titles="strong"][data-labels="plain"] .grp-h{font-size:15px}
+.page[data-titles="max"][data-labels="plain"] .grp-h{font-size:16px}
+.page[data-titles="strong"][data-labels="caps"] .sec-h{font-size:13.5px}
+.page[data-titles="max"][data-labels="caps"] .sec-h{font-size:15px}
+.page[data-titles="strong"][data-labels="caps"] .grp-h{font-size:12.5px}
+.page[data-titles="max"][data-labels="caps"] .grp-h{font-size:13.5px}
+.page[data-titles="strong"] .kv dt,.page[data-titles="max"] .kv dt{font-weight:700}
+.page[data-titles="strong"] .panel .sub,.page[data-titles="max"] .panel .sub{font-weight:700;color:var(--fg2)}
+@media (min-width:760px){
+  .page[data-titles="strong"][data-labels="plain"] .sec-h{font-size:22px}
+  .page[data-titles="max"][data-labels="plain"] .sec-h{font-size:24px}
+}
+@media (min-width:900px){
+  .page[data-titles="strong"][data-cols="side"] .ha-l,.page[data-titles="strong"][data-cols="side"] .cta-l,.page[data-titles="strong"][data-cols="side"] .bg-l,
+  .page[data-titles="max"][data-cols="side"] .ha-l,.page[data-titles="max"][data-cols="side"] .cta-l,.page[data-titles="max"][data-cols="side"] .bg-l{font-weight:700;color:var(--fg)}
+}
+</style>
+<noscript><style>.panel[hidden],.news[hidden]{display:block!important}</style></noscript>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY28WWYZXQ"></script>
 <script>
@@ -18,91 +492,333 @@
 </script>
 </head>
 <body>
-<div id="root"></div>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="site/data.js?v=20261129h"></script>
-<script type="text/babel" src="site/layout.jsx?v=20260707"></script>
-
-<script type="text/babel" data-presets="react">
-  const D = window.SITE_DATA;
-
-  function Home() {
-    return (
-      <Layout active="home" mm>
-        <div className="mm-grid">
-          <div className="mm-left">
-            <h1 className="mm-name">Guilherme Junqueira</h1>
-            <p className="mm-interests"><span className="mm-interests-label">Research Areas:</span> Private Capital · Entrepreneurship · Innovation</p>
-            <div className="mm-bar"></div>
-            <div className="mm-btn-row">
-              <a className="mm-btn mm-btn-primary" href={D.cvUrl} target="_blank" rel="noopener">Curriculum Vitae</a>
-              <a className="mm-btn" href={`mailto:${D.email}`}>Email</a>
-              <a className="mm-btn" href={D.scholar} target="_blank" rel="noopener">Google Scholar</a>
-            </div>
-            <p className="mm-bio">
-              I am a fifth-year Finance PhD candidate at the University of Florida, advised by <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>. In Fall 2026, I am a Visiting PhD student at Dartmouth's Tuck School of Business, hosted by <a href="https://tuck.dartmouth.edu/faculty/faculty-directory/gordon-phillips" target="_blank" rel="noopener">Gordon Phillips</a>. Since 2026, I am also a <a href="https://workshop-efi.com/wefi-fellows/" target="_blank" rel="noopener">WEFI Fellow</a>, co-organizing the <a href="https://workshop-efi.com/student-led-workshop/" target="_blank" rel="noopener">WEFI Student-Led Workshop</a>.
-            </p>
-            <p className="mm-bio">
-              I have presented (or am scheduled to present) my research at NBER meetings, SFS Cavalcade, AFA, AEA, WFA, EFA, FIRS, and ABFER. My work has been covered by the editorial board of <a href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener">The Wall Street Journal</a>, cited in the <a href="https://www.jec.senate.gov/public/_cache/files/f345678d-f8f4-47e2-801c-cacac8d93b7e/crpt-119hrpt649.pdf" target="_blank" rel="noopener">2026 Joint Economic Report of the U.S. Congress</a>, and supported by a fellowship from the <a href="https://www.nber.org/programs-projects/projects-and-centers/innovative-information-initiative?page=1&perPage=50" target="_blank" rel="noopener">NBER Innovation Information Initiative</a>.
-            </p>
-          </div>
-          <div className="mm-photo-wrap">
-            <div className="mm-photo-frame"></div>
-            <img className="mm-photo" src="site/assets/headshot.jpg?v=20260707" alt="Guilherme Junqueira" />
-          </div>
-        </div>
-
-        <div className="mm-talks-section">
-          <h2 className="mm-talks-h">Selected Recent &amp; Scheduled Presentations</h2>
-          <ul className="mm-talks-list">
-            <li><a href="https://www.aeaweb.org/conference/" target="_blank" rel="noopener">AEA</a> <span className="mm-talk-date">Jan 2027</span></li>
-            <li><a href="https://afajof.org/annual-meeting/" target="_blank" rel="noopener">AFA</a> <span className="mm-talk-date">Jan 2027</span></li>
-            <li><a href="https://cepr.org/events/bank-italycepreief-conference-innovation-and-finance" target="_blank" rel="noopener">BDI–EIEF–CEPR Conference on Finance and Innovation</a> <span className="mm-talk-date">Dec 2026</span></li>
-            <li><a href="https://www.nber.org/conferences/innovation-information-initiative-technical-working-group-meeting-fall-2026" target="_blank" rel="noopener">NBER Innovation Information Initiative</a> <span className="mm-talk-date">Dec 2026</span></li>
-            <li><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2026" target="_blank" rel="noopener">NBER Public Economics*</a> <span className="mm-talk-date">Oct 2026</span></li>
-            <li><a href="https://www.nber.org/conferences/41st-annual-nber-tax-policy-and-economy-conference-2026" target="_blank" rel="noopener">NBER Tax Policy and the Economy Annual Conference</a> <span className="mm-talk-date">Sep 2026</span></li>
-            <li><a href="https://www.lse.ac.uk/international-inequalities/research/wealth-elites-and-tax-justice/centax" target="_blank" rel="noopener">CenTax Workshop on Capital Gains Tax at LSE</a> <span className="mm-talk-date">Sep 2026</span></li>
-            <li><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA (2 Papers)</a> <span className="mm-talk-date">Aug 2026</span></li>
-            <li><a href="https://westernfinance-portal.org/conference" target="_blank" rel="noopener">WFA</a> <span className="mm-talk-date">Jun 2026</span></li>
-            <li><a href="https://www.conftool.com/sfs-cavalcade-2026/sessions.php" target="_blank" rel="noopener">SFS Cavalcade</a> <span className="mm-talk-date">May 2026</span></li>
-            <li><a href="https://www.conftool.org/firs2026/sessions.php" target="_blank" rel="noopener">FIRS</a> <span className="mm-talk-date">May 2026</span></li>
-            <li><a href="https://abfer.org/events/abfer-events/annual-conference/417:accfp2026" target="_blank" rel="noopener">ABFER</a> <span className="mm-talk-date">May 2026</span></li>
-            <li><a href="https://www.nber.org/conferences/new-developments-long-term-asset-management-spring-2026" target="_blank" rel="noopener">NBER New Developments in Long-Term Asset Management</a> <span className="mm-talk-date">Apr 2026</span></li>
-          </ul>
-          <p className="mm-talk-note">* Presented by co-author</p>
-          <p className="mm-talk-links">
-            <a href="research.html">See research ↗</a>
-            <span className="mm-talk-sep">·</span>
-            <a href="talks.html">Full list of talks ↗</a>
-            <span className="mm-talk-sep">·</span>
-            <a href="talks.html#recorded">Recorded talks ↗</a>
-          </p>
-        </div>
-
-        <div className="mm-talks-section">
-          <h2 className="mm-talks-h">What's New</h2>
-          <ul className="mm-talks-list">
-            <li><span><em>"Democratizing Venture Capital"</em> released as <a href="https://www.nber.org/papers/w36039" target="_blank" rel="noopener"><strong>NBER Working Paper No. 36039</strong></a>.</span><span className="mm-talk-date">Nov 2026</span></li>
-            <li><span><em>"Democratizing Venture Capital"</em> forthcoming in <a href="https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing" target="_blank" rel="noopener"><strong>Tax Policy and the Economy</strong></a>, Vol. 41 (University of Chicago Press).</span><span className="mm-talk-date">Nov 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> covered by the editorial board of <a href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener"><strong>The Wall Street Journal</strong></a>.</span><span className="mm-talk-date">Sep 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> featured in the <a href="https://www.nber.org/digest/202609/capital-gains-taxation-and-investor-risk-taking" target="_blank" rel="noopener"><strong>NBER Digest</strong></a>.</span><span className="mm-talk-date">Sep 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> selected as an <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&perPage=50" target="_blank" rel="noopener"><strong>NBER Featured Working Paper</strong></a>.</span><span className="mm-talk-date">Aug 2026</span></li>
-            <li><span>Attended the <a href="https://dseconf.org/" target="_blank" rel="noopener"><strong>Econometric Society Summer School in Structural Finance</strong></a>, University of Michigan, Ann Arbor.</span><span className="mm-talk-date">Aug 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> released as <a href="https://www.nber.org/papers/w35418" target="_blank" rel="noopener"><strong>NBER Working Paper No. 35418</strong></a>.</span><span className="mm-talk-date">Jul 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> covered in <a href="https://connect.brookings.edu/hutchins-roundup-vc-tax-breaks-lower-birth-rates-and-more" target="_blank" rel="noopener"><strong>Brookings' Hutchins Roundup</strong></a>.</span><span className="mm-talk-date">Jul 2026</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> cited in the <a href="https://www.jec.senate.gov/public/_cache/files/f345678d-f8f4-47e2-801c-cacac8d93b7e/crpt-119hrpt649.pdf" target="_blank" rel="noopener"><strong>2026 Joint Economic Report of the U.S. Congress</strong></a>.</span><span className="mm-talk-date">May 2026</span></li>
-            <li><span>Awarded <strong>Certificate of Outstanding Merit</strong>, University of Florida.</span><span className="mm-talk-date">Mar 2026</span></li>
-            <li><span><em>"Industrial Organization of Private Equity"</em> granted <strong>MSCI–Burgiss data access</strong> by the PERC.</span><span className="mm-talk-date">Aug 2025</span></li>
-            <li><span><em>"Tax Incentives and VC Risk-Taking"</em> received the <strong>Best Paper Award</strong> at the 32nd Finance Forum.</span><span className="mm-talk-date">Jul 2025</span></li>
-          </ul>
-        </div>
-      </Layout>
-    );
+<div class="page" data-view="full" data-cols="side" data-density="compact" data-accent="cobalt" data-marks="plain" data-labels="plain" data-rec="compact" data-vid="light" data-bar="off" data-confs="on" data-head="sans" data-figs="off" data-side="light" data-font="gothic" data-titles="strong">
+<nav class="nav" aria-label="Site">
+<div class="nav-in">
+<a class="nav-name" href="#top">Guilherme Junqueira</a>
+<ul class="nav-links">
+<li class="nav-a"><a href="#research">Research</a></li>
+<li class="nav-a"><a href="#presentations">Presentations</a></li>
+<li class="nav-a"><a href="#news">News</a></li>
+<li><a href="https://www.dropbox.com/scl/fi/8hy57owk2mf6vcoat2vk1/CV_Junqueira_Guilherme.pdf?rlkey=w43lvnootw9a7yeo1e0njb65o&amp;st=yfmffcxb&amp;raw=1" target="_blank" rel="noopener" class="pill">CV</a></li>
+</ul>
+</div>
+</nav>
+<div class="shell">
+<header class="hero" id="top">
+<div class="wrap hero-in">
+<div class="hero-text">
+<h1>Guilherme Junqueira</h1>
+<p class="hero-role"><span>Finance PhD Candidate</span><span class="sep">, </span><span>University of Florida</span></p>
+<p class="hero-areas"><span class="ha-l">Research areas</span> <span class="ha-v"><span class="ha-i">Private Capital</span><span class="dot">&nbsp;·</span> <span class="ha-i">Entrepreneurship</span><span class="dot">&nbsp;·</span> <span class="ha-i">Innovation</span></span></p>
+<div class="cta">
+<a href="https://www.dropbox.com/scl/fi/8hy57owk2mf6vcoat2vk1/CV_Junqueira_Guilherme.pdf?rlkey=w43lvnootw9a7yeo1e0njb65o&amp;st=yfmffcxb&amp;raw=1" target="_blank" rel="noopener" class="btn"><span class="only-d">Curriculum Vitae</span><span class="only-p">CV</span></a>
+<span class="cta-l">Contact</span>
+<a href="mailto:gjunqueira@ufl.edu"><span class="em-s">Email</span><span class="em-f">gjunqueira@ufl.edu</span></a>
+<span class="cta-ad">Stuzin Hall, Office 311<br>1454 Union Rd, Gainesville, FL 32611</span>
+</div>
+<h2 class="sec-h bio-h">About Me</h2>
+<p class="hero-bio">I am a fifth-year Finance PhD candidate at the University of Florida, advised by <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>. In Fall 2026, I was a Visiting PhD student at Dartmouth's Tuck School of Business, hosted by <a href="https://tuck.dartmouth.edu/faculty/faculty-directory/gordon-phillips" target="_blank" rel="noopener">Gordon Phillips</a>. I am also a <a href="https://workshop-efi.com/wefi-fellows/" target="_blank" rel="noopener">WEFI Fellow</a>.
+<span class="hero-bio2">I have presented (or am scheduled to) my research at NBER meetings, SFS Cavalcade, AFA, AEA, WFA, EFA, FIRS, and ABFER.</span></p>
+</div>
+<img class="hero-pic" src="site/assets/headshot.jpg?v=20260707" alt="Guilherme Junqueira" width="2000" height="2500">
+</div>
+<div class="bar-more">
+<section class="bg bg--edu" aria-labelledby="h-edub">
+<h2 class="bg-l" id="h-edub">Education</h2>
+<ul class="bg-ul">
+<li><span class="bg-t">PhD in Finance, 2028 (expected)</span><span class="bg-s">University of Florida</span></li>
+<li><span class="bg-t">MBA</span><span class="bg-s">University of Texas at Austin</span></li>
+<li><span class="bg-t">BBA</span><span class="bg-s">ESPM, São Paulo</span></li>
+</ul>
+</section>
+<section class="bg bg--rec" aria-labelledby="h-recb">
+<h2 class="bg-l" id="h-recb">Recognition</h2>
+<ul class="bg-ul">
+<li><a class="bg-a" href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener"><span class="bg-t">The Wall Street Journal</span><span class="bg-s">Editorial board, September 2026</span></a></li>
+<li><a class="bg-a" href="https://www.jec.senate.gov/wp-content/uploads/2026/09/f345678d-f8f4-47e2-801c-cacac8d93b7e-crpt-119hrpt649.pdf" target="_blank" rel="noopener"><span class="bg-t">U.S. Congress</span><span class="bg-s">Cited in the 2026 Joint Economic Report</span></a></li>
+<li><a class="bg-a" href="https://i3open.org/fellows.html" target="_blank" rel="noopener"><span class="bg-t">NBER i3 Fellowship</span><span class="bg-s">Innovation Information Initiative, 2025</span></a></li>
+<li><a class="bg-a" href="https://aefin.es/conference-awards/#past" target="_blank" rel="noopener"><span class="bg-t">Best Paper of the Conference</span><span class="bg-s">32nd Finance Forum, 2025</span></a></li>
+</ul>
+<p class="rec-also">Also selected as an <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a> and featured in the <a href="https://www.nber.org/digest/202609/capital-gains-taxation-and-investor-risk-taking" target="_blank" rel="noopener">NBER Digest</a>.</p>
+</section>
+</div>
+</header>
+<main>
+<h2 class="sec-h bio-h bio-h--main">About Me</h2>
+<p class="bio-main">I am a fifth-year Finance PhD candidate at the University of Florida, advised by <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>. In Fall 2026, I was a Visiting PhD student at Dartmouth's Tuck School of Business, hosted by <a href="https://tuck.dartmouth.edu/faculty/faculty-directory/gordon-phillips" target="_blank" rel="noopener">Gordon Phillips</a>. I am also a <a href="https://workshop-efi.com/wefi-fellows/" target="_blank" rel="noopener">WEFI Fellow</a>.
+<span class="hero-bio2">I have presented (or am scheduled to) my research at NBER meetings, SFS Cavalcade, AFA, AEA, WFA, EFA, FIRS, and ABFER.</span></p>
+<section class="wrap sec sec--rec" id="recognition" aria-labelledby="h-rec">
+<div class="sec-head"><h2 class="sec-h" id="h-rec">Recognition</h2></div>
+<div class="g g--rec">
+<a class="tile card s3" href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener">
+<span class="card-img snap"><img src="site/assets/recognition/wsj.jpg" alt="The Wall Street Journal editorial on the paper" loading="lazy" decoding="async"></span>
+<span class="card-cap"><span class="card-t">The Wall Street Journal</span><span class="card-s">Editorial board, September 2026</span></span>
+</a>
+<a class="tile card s3" href="https://www.jec.senate.gov/wp-content/uploads/2026/09/f345678d-f8f4-47e2-801c-cacac8d93b7e-crpt-119hrpt649.pdf" target="_blank" rel="noopener">
+<span class="card-img snap"><img src="site/assets/recognition/joint-economic-report.png" alt="Cover of the 2026 Joint Economic Report" loading="lazy" decoding="async"></span>
+<span class="card-cap"><span class="card-t">U.S. Congress</span><span class="card-s">Cited in the 2026 Joint Economic Report</span></span>
+</a>
+<a class="tile card s3" href="https://i3open.org/fellows.html" target="_blank" rel="noopener">
+<span class="card-img snap"><img src="site/assets/recognition/i3-fellows.png" alt="The Innovation Information Initiative (i3)" loading="lazy" decoding="async"></span>
+<span class="card-cap"><span class="card-t">NBER i3 Fellowship</span><span class="card-s">Innovation Information Initiative, 2025</span></span>
+</a>
+<a class="tile card s3" href="https://aefin.es/conference-awards/#past" target="_blank" rel="noopener">
+<span class="card-img"><img src="site/assets/gallery-1.jpeg" alt="Guilherme Junqueira holding the Best Paper certificate at the 32nd Finance Forum" loading="lazy" decoding="async"></span>
+<span class="card-cap"><span class="card-t">Best Paper of the Conference</span><span class="card-s">32nd Finance Forum, 2025</span></span>
+</a>
+</div>
+<p class="rec-also">Also selected as an <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a> and featured in the <a href="https://www.nber.org/digest/202609/capital-gains-taxation-and-investor-risk-taking" target="_blank" rel="noopener">NBER Digest</a>.</p>
+</section>
+<section class="wrap sec sec--research" id="research" aria-labelledby="h-research">
+<div class="sec-head"><h2 class="sec-h" id="h-research">Research</h2></div>
+<div class="grp">
+<h3 class="grp-h">Working Papers</h3>
+<article class="p" data-group>
+<div class="p-main">
+<h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7004578" target="_blank" rel="noopener"><span class="t1">Tax Incentives and Venture Capital Risk-Taking</span><span class="t2">: Evidence from the QSBS Program</span></a></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a></p>
+<p class="p-marks p-marks--hi"><span class="it hi nw-d"><a href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener">Covered by The Wall Street Journal</a> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="cov-2">+6 more</button></span><span class="dot">&nbsp;·</span> <span class="it hi nw-d"><a href="https://www.jec.senate.gov/wp-content/uploads/2026/09/f345678d-f8f4-47e2-801c-cacac8d93b7e-crpt-119hrpt649.pdf" target="_blank" rel="noopener">Cited in the U.S. Congress Joint Economic Report</a></span><span class="dot">&nbsp;·</span> <span class="it hi nw-d"><a href="https://aefin.es/conference-awards/#past" target="_blank" rel="noopener">Best Paper of the Conference, 32nd Finance Forum</a></span></p>
+<p class="p-marks"><span class="pa">Presented at</span> <span class="it nw top">NBER (4 meetings)</span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.conftool.com/sfs-cavalcade-2026/sessions.php" target="_blank" rel="noopener">SFS Cavalcade</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.conftool.org/firs2026/sessions.php" target="_blank" rel="noopener">FIRS</a></span><span class="dot">&nbsp;·</span> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="pres-2">+35 more</button></p>
+<div class="p-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7004578" target="_blank" rel="noopener">SSRN</a><a href="https://www.nber.org/papers/w35418" target="_blank" rel="noopener">NBER WP</a><a href="https://www.nber.org/research/videos/2026-new-developments-long-term-asset-management-guilherme-junqueira-tax-incentives-and-venture" target="_blank" rel="noopener">Video</a><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="abs-2">Abstract</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="cite-2">Cite</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="more-2">Details</button><button type="button" class="tg tg-more" data-more aria-expanded="false">More</button></div>
+</div>
+<button type="button" class="thumb" data-toggle aria-expanded="false" aria-controls="more-2" aria-label="Show the figure"><img src="site/assets/figs/fig-vc-taxes.png?v=20261125c" alt="" loading="lazy" decoding="async"></button>
+<div class="panel" id="abs-2" hidden><p>Do tax subsidies prompt investors to take on risk? We address this question by looking at investors' responses to changes to the Qualified Small Business Stock (QSBS) program, which reduces capital gains taxes on startup investing. We do so under a framework in which some startup investors — venture capitalists (VCs) — combine outside funding with incentive-based compensation, while others invest their own funds. Using bunching, triple-differences, and matching designs that exploit industry eligibility, investment vintage, and holding-period requirements, we analyze data from 158 thousand investor–firm pairings over two decades. We identify strategic investment timing, with subsidies prompting bunching at tax-eligible holding-period thresholds. Most notably, when and where tax subsidies apply, VCs shift their project selection toward riskier ventures: they invest more in pre-commercial stage startups, become more likely to provide startups with their initial capital, and invest more in startups with pre-existing debt, while becoming less likely to co-syndicate their investments. Tax-subsidized VC-backed ventures show higher failure rates, but on the flip side, attain higher valuations at exit and are more likely to reach “unicorn status.” None of these patterns are observed for comparable non-VC investors in startups exposed to the same tax subsidies. Our tests further show that tax incentives lead to reallocation toward more innovative industries, yielding more impactful patents. Our study is the first to show that tax policy can shift entrepreneurial financing toward riskier, more innovative, and valuable startups.</p></div>
+<div class="panel" id="pres-2" hidden><dl class="kv kv--pres"><div><dt>Conferences (22)</dt><dd><span class="it"><a href="https://www.nber.org/conferences/new-developments-long-term-asset-management-spring-2026" target="_blank" rel="noopener">NBER New Developments in Long-Term Asset Management, Spring 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.nber.org/conferences/place-based-policies-and-entrepreneurship-fall-2025" target="_blank" rel="noopener">NBER Place-Based Policies &amp; Entrepreneurship, Fall 2025*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2025" target="_blank" rel="noopener">NBER Public Economics, Fall 2025*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.nber.org/conferences/economic-analysis-business-taxation-spring-2025" target="_blank" rel="noopener">NBER Economic Analysis of Business Taxation, Spring 2025*</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.conftool.com/sfs-cavalcade-2026/sessions.php" target="_blank" rel="noopener">SFS Cavalcade 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.conftool.org/firs2026/sessions.php" target="_blank" rel="noopener">FIRS 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://drive.google.com/file/d/1-sO1gMD8QtmN0qakvzS66MGGKq0BkfJH/view" target="_blank" rel="noopener">LBS Private Capital Symposium 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://business.uoregon.edu/faculty/departments/finance/conference" target="_blank" rel="noopener">University of Oregon Finance Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://cepr.org/events/bank-italycepreief-conference-innovation-and-finance" target="_blank" rel="noopener">BDI–EIEF–CEPR Conference on Finance and Innovation 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://fbe.unimelb.edu.au/conferences/fdu" target="_blank" rel="noopener">University of Melbourne's Finance Down Under Conference 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://oxfordtax.web.ox.ac.uk/sitefiles/doctoral-conference-2025-programme.pdf" target="_blank" rel="noopener">University of Oxford Centre for Business Taxation Doctoral Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://uncipc.org/wp-content/uploads/2025/06/PERC-Oxford-2025_Materials2.pdf" target="_blank" rel="noopener">University of Oxford Private Equity Research Consortium Symposium 2025*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.ifo.de/en/cesifo/event/2026-04-15/cesifo-area-conference-public-economics-2026" target="_blank" rel="noopener">CESifo Area Conference on Public Economics 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://business.fau.edu/boca-finance-and-real-estate-conference/" target="_blank" rel="noopener">Boca Finance and Real Estate Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://foster.uw.edu/wp-content/uploads/2025/06/evening_schedule.pdf" target="_blank" rel="noopener">Finance Theory Group Summer School Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.df.uzh.ch/en/news-events/events/2026/2026-SGF-conference.html" target="_blank" rel="noopener">SGF Conference at the University of Zurich 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.lse.ac.uk/international-inequalities/research/wealth-elites-and-tax-justice/centax" target="_blank" rel="noopener">CenTax Workshop on Capital Gains Tax at LSE 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.lacea2025.org/en" target="_blank" rel="noopener">Latin American Economic Association (LACEA) Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.ecgi.global/system/files/2025-09/rcf-ecgi-2025-day-1-track-a-programme.pdf" target="_blank" rel="noopener">RCF-ECGI Corporate Finance &amp; Governance Conference 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://finance-forum.es/" target="_blank" rel="noopener">Spanish Finance Association's 32nd Finance Forum 2025</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://sites.google.com/view/lubrafin/home" target="_blank" rel="noopener">Luso-Brazilian Finance Network (Lubrafin) Meeting 2026</a></span></dd></div><div><dt>Seminars (20)</dt><dd><span class="it">Tuck School of Business at Dartmouth</span><span class="dot">&nbsp;·</span> <span class="it">National University of Singapore</span><span class="dot">&nbsp;·</span> <span class="it nw">Collegio Carlo Alberto</span><span class="dot">&nbsp;·</span> <span class="it">Insper Instituto de Ensino e Pesquisa</span><span class="dot">&nbsp;·</span> <span class="it nw">University of São Paulo</span><span class="dot">&nbsp;·</span> <span class="it nw">UT San Antonio</span><span class="dot">&nbsp;·</span> <span class="it nw">Federal Reserve Board*</span><span class="dot">&nbsp;·</span> <span class="it nw">Bank of England*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Cambridge*</span><span class="dot">&nbsp;·</span> <span class="it nw">ECGI Public Lecture*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Miami*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Edinburgh*</span><span class="dot">&nbsp;·</span> <span class="it nw">Rutgers University*</span><span class="dot">&nbsp;·</span> <span class="it nw">Tulane University*</span><span class="dot">&nbsp;·</span> <span class="it">University of Naples Federico II*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Milan*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Glasgow*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Tennessee*</span><span class="dot">&nbsp;·</span> <span class="it nw">University of Alabama*</span><span class="dot">&nbsp;·</span> <span class="it nw">CUNEF Universidad*</span></dd></div></dl><p class="fn">Includes scheduled presentations. * Presented by co-author</p></div>
+<div class="panel" id="cov-2" hidden><dl class="kv kv--pres"><div><dt>Press and coverage (7)</dt><dd><ul class="pl"><li><a href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener">The Wall Street Journal (Editorial Board)</a></li><li><a href="https://www.nber.org/digest/202609/capital-gains-taxation-and-investor-risk-taking" target="_blank" rel="noopener">NBER Digest</a></li><li><a href="https://connect.brookings.edu/hutchins-roundup-vc-tax-breaks-lower-birth-rates-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a></li><li><a href="https://www.ecgi.global/publications/blog/tax-incentives-and-the-venture-capital-appetite-for-risk" target="_blank" rel="noopener">ECGI Blog</a></li><li><a href="https://theideafarm.com/alternative-investment/tax-incentives-and-venture-capital-risk-taking-evidence-from-the-qsbs-program/" target="_blank" rel="noopener">The Idea Farm</a></li><li><a href="https://www.ssti.org/blog/impact-tax-incentives-early-stage-company-investment-varies" target="_blank" rel="noopener">SSTI</a></li><li><a href="https://www.qsbsrollover.com/blog/7-QSBS-topics-advisors-are-talking-about" target="_blank" rel="noopener">QSBS Rollover</a></li></ul></dd></div></dl></div>
+<div class="panel" id="cite-2" hidden><p>Murillo Campello and Guilherme Junqueira, &quot;Tax Incentives and Venture Capital Risk-Taking: Evidence from the QSBS Program,&quot; NBER Working Paper 35418 (2026), https://doi.org/10.3386/w35418.</p><div class="cite-b"><button type="button" class="copy" data-copy="Murillo Campello and Guilherme Junqueira, &quot;Tax Incentives and Venture Capital Risk-Taking: Evidence from the QSBS Program,&quot; NBER Working Paper 35418 (2026), https://doi.org/10.3386/w35418.">Copy citation</button><button type="button" class="copy" data-copy="@techreport{campello2026taxincentives,
+  author      = {Campello, Murillo and Junqueira, Guilherme},
+  title       = {{Tax Incentives and Venture Capital Risk-Taking: Evidence from the QSBS Program}},
+  institution = {National Bureau of Economic Research},
+  type        = {Working Paper},
+  number      = {35418},
+  year        = {2026},
+  doi         = {10.3386/w35418},
+  url         = {https://www.nber.org/papers/w35418}
+}">Copy BibTeX</button></div></div>
+<div class="panel panel--more has-fig" id="more-2" hidden><figure class="fig"><figcaption class="fig-t">Lower Capital Gains Taxes Make Riskier Projects Worth Funding</figcaption><a href="site/assets/figs/fig-vc-taxes.png?v=20261125c" target="_blank" rel="noopener"><img src="site/assets/figs/fig-vc-taxes.png?v=20261125c" alt="Lower Capital Gains Taxes Make Riskier Projects Worth Funding" loading="lazy" decoding="async"></a></figure><div class="panel-text"><dl class="kv"><div><dt>Recognition</dt><dd><span class="hi">Best Paper of the Conference</span>, <a href="https://aefin.es/conference-awards/#past" target="_blank" rel="noopener">Spanish Finance Association's 32nd Finance Forum</a><span class="dot">&nbsp;·</span> <span class="hi"><a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a></span> (July 2026)</dd></div><div><dt>Cited in</dt><dd><span class="it"><a href="https://www.jec.senate.gov/wp-content/uploads/2026/09/f345678d-f8f4-47e2-801c-cacac8d93b7e-crpt-119hrpt649.pdf" target="_blank" rel="noopener">2026 Joint Economic Report of the U.S. Congress</a></span></dd></div><div><dt>Other versions</dt><dd><span class="it nw"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7032862" target="_blank" rel="noopener">CESifo WP</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://oxfordtax.site.ox.ac.uk/sites/g/files/vzsiac2436/files/2026-09/wp25.10-guilherme-junqueira.pdf" target="_blank" rel="noopener">Oxford WP</a></span></dd></div></dl></div></div>
+</article>
+<article class="p" data-group>
+<div class="p-main">
+<h3><a href="https://www.dropbox.com/scl/fi/4fdi4dajpb2354gxyviv7/Entrepreneurship_on_a_Safety_Net.pdf?rlkey=kheavu51lzb3zu78iu5rbqau9&amp;st=e8of9q5y&amp;dl=0" target="_blank" rel="noopener"><span class="t1">Entrepreneurship on a Safety Net</span><span class="t2">: Evidence from the World's Largest Cash Transfer Program</span></a></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>, <a href="https://sites.google.com/view/spyridonlagaras/home" target="_blank" rel="noopener">Spyridon Lagaras</a></p>
+<p class="p-marks"><span class="pa">Presented at</span> <span class="it nw top"><a href="https://westernfinance-portal.org/conference" target="_blank" rel="noopener">WFA</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2026" target="_blank" rel="noopener">NBER*</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.aeaweb.org/conference/" target="_blank" rel="noopener">AEA</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA</a></span><span class="dot">&nbsp;·</span> <span class="it nw top"><a href="https://abfer.org/events/abfer-events/annual-conference/417:accfp2026" target="_blank" rel="noopener">ABFER</a></span><span class="dot">&nbsp;·</span> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="pres-3">+24 more</button></p>
+<div class="p-links"><a href="https://www.dropbox.com/scl/fi/4fdi4dajpb2354gxyviv7/Entrepreneurship_on_a_Safety_Net.pdf?rlkey=kheavu51lzb3zu78iu5rbqau9&amp;st=e8of9q5y&amp;dl=0" target="_blank" rel="noopener">Working Paper</a><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="abs-3">Abstract</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="cite-3">Cite</button><button type="button" class="tg fig-only" data-toggle aria-expanded="false" aria-controls="more-3">Figure</button><button type="button" class="tg tg-more" data-more aria-expanded="false">More</button></div>
+</div>
+<button type="button" class="thumb" data-toggle aria-expanded="false" aria-controls="more-3" aria-label="Show the figure"><img src="site/assets/figs/fig-safety-net-wages-v2.png?v=20261128j" alt="" loading="lazy" decoding="async"></button>
+<div class="panel" id="abs-3" hidden><p>Do social transfer programs boost entrepreneurship among low-income populations? We address this question by examining Brazil's Bolsa Família—the world's largest cash transfer program—and its effects on entrepreneurial entry, performance, economic mobility, and human capital formation. Using administrative data covering 2.3 million sole-proprietorships, we track entrepreneurs through the complete business lifecycle—from entry through performance to post-failure employment. We address selection combining instrumental variables—exploiting bunching across program eligibility thresholds—with matching and granular fixed effects. We first show that cash transfers increase transitions into entrepreneurship from both non-employment and wage employment, increasing beneficiaries' representation among entrepreneurs. We then identify systematic performance disadvantages: cash-transfer entrepreneurs exhibit lower survival, business growth, employment creation, and credit access, eventually facing higher rates of tax violations and debt collection proceedings. Performance gaps do not reflect insufficient cash alone—they generally narrow where local prices make the uniform cash transfer worth more, yet persist even where its real value is highest. Instead, the gaps appear consistent with program dependence, revealed by income bunching at eligibility thresholds and widening gaps among longer-tenured beneficiaries. Examining post-entrepreneurship trajectories, we find that cash-transfer entrepreneurs return to wage employment faster and more often than other failed entrepreneurs; and although both groups return at lower pay, cash-transfer founders' wage losses are 61% smaller. Overall, our analysis reveals that cash-transfer businesses remain trapped in subsistence, generating neither growth nor economic transformation, but the entrepreneurial experience itself builds human capital that disproportionately benefits beneficiaries.</p></div>
+<div class="panel" id="pres-3" hidden><dl class="kv kv--pres"><div><dt>Conferences (22)</dt><dd><span class="it nw"><a href="https://westernfinance-portal.org/conference" target="_blank" rel="noopener">WFA 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2026" target="_blank" rel="noopener">NBER Public Economics 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.aeaweb.org/conference/" target="_blank" rel="noopener">AEA 2027</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://abfer.org/events/abfer-events/annual-conference/417:accfp2026" target="_blank" rel="noopener">ABFER 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://wapfin-stern.weebly.com/" target="_blank" rel="noopener">WAPFIN@Stern 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.ssrn.com/index.cfm/en/janda/announcement/?id=19234" target="_blank" rel="noopener">Labor &amp; Finance Conference, Fall 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://form.jotform.com/261373711218352" target="_blank" rel="noopener">ESADE Entrepreneurial Finance Conference 2027*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://cepr.org/events/event-series/development-economics-symposium/cepr-development-economics-joint-tcd-2026-1" target="_blank" rel="noopener">CEPR Development Economics Symposium 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://cepr.org/events/8th-summer-conference-financial-intermediation-and-corporate-finance" target="_blank" rel="noopener">CEPR Summer Conference on Financial Intermediation and Corporate Finance 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://foster.uw.edu/faculty-research/academic-departments/finance-and-business-economics/summer-finance-conference/" target="_blank" rel="noopener">University of Washington 7th Finance Conference 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.sole-jole.org/index.php?option=com_content&amp;view=article&amp;id=147:sole-2026-submissions-now-open&amp;catid=23:latest-news" target="_blank" rel="noopener">Society of Labor Economists (SOLE) Meeting 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.business.rutgers.edu/finance-research-conference" target="_blank" rel="noopener">Inaugural Rutgers Finance Research Conference 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://sites.google.com/view/lubrafin/home" target="_blank" rel="noopener">Luso-Brazilian Finance Network (Lubrafin) Meeting 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://northernfinanceassociation.org/" target="_blank" rel="noopener">NFA Conference 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://sfs.org/raps-rcfs-europe-conference-2026/" target="_blank" rel="noopener">RAPS/RCFS Europe Conference 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://lcc.umn.edu/DIRC" target="_blank" rel="noopener">University of Minnesota Data-Intensive Research Conference 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://wp.lancs.ac.uk/ldwcf/" target="_blank" rel="noopener">Lake District Workshop in Corporate Finance 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.ifn.se/en/seminars-and-calendar/ifn-stockholm-conference/2026-firm-competitiveness/" target="_blank" rel="noopener">IFN Stockholm Conference on Firms and Human Capital 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://escp.eu/events/ccaescpworkshop" target="_blank" rel="noopener">CCA-ESCP Workshop on Fin. Institutions &amp; Corporate Finance 2026*</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://hecparisentrepreneurship.github.io/" target="_blank" rel="noopener">HEC Paris Entrepreneurship Workshop 2025</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://workshop-efi.com/student-led-workshop/" target="_blank" rel="noopener">WEFI Student-Led Workshop 2025</a></span></dd></div><div><dt>Seminars (7)</dt><dd><span class="it nw">University College Dublin</span><span class="dot">&nbsp;·</span> <span class="it">University of Florida (Economics Dept.)</span><span class="dot">&nbsp;·</span> <span class="it">Insper Instituto de Ensino e Pesquisa</span><span class="dot">&nbsp;·</span> <span class="it nw">Brazilian Finance Society</span><span class="dot">&nbsp;·</span> <span class="it nw">Copenhagen Business School*</span><span class="dot">&nbsp;·</span> <span class="it">Washington University in St. Louis*</span><span class="dot">&nbsp;·</span> <span class="it">University of Illinois Urbana-Champaign*</span></dd></div></dl><p class="fn">Includes scheduled presentations. * Presented by co-author</p></div>
+<div class="panel" id="cite-3" hidden><p>Murillo Campello, Guilherme Junqueira, and Spyridon Lagaras, &quot;Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program,&quot; Working Paper (2026).</p><div class="cite-b"><button type="button" class="copy" data-copy="Murillo Campello, Guilherme Junqueira, and Spyridon Lagaras, &quot;Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program,&quot; Working Paper (2026).">Copy citation</button><button type="button" class="copy" data-copy="@unpublished{campello2026entrepreneurship,
+  author = {Campello, Murillo and Junqueira, Guilherme and Lagaras, Spyridon},
+  title  = {{Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program}},
+  year   = {2026},
+  note   = {Working Paper}
+}">Copy BibTeX</button></div></div>
+<div class="panel panel--more has-fig fig-only" id="more-3" hidden><figure class="fig"><figcaption class="fig-t">Entrepreneurship Builds Human Capital for Cash Transfer Program Beneficiaries</figcaption><a href="site/assets/figs/fig-safety-net-wages-v2.png?v=20261128j" target="_blank" rel="noopener"><img src="site/assets/figs/fig-safety-net-wages-v2.png?v=20261128j" alt="Entrepreneurship Builds Human Capital for Cash Transfer Program Beneficiaries" loading="lazy" decoding="async"></a></figure></div>
+</article>
+<article class="p" data-group>
+<div class="p-main">
+<h3><span class="t1">Homeownership Hinders Entrepreneurship</span><span class="t2">: Evidence from a Housing Lottery</span></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>, <a href="https://eaesp.fgv.br/en/people/fernando-chertman" target="_blank" rel="noopener">Fernando Chertman</a>, <a href="https://www.matheussampaio.com/" target="_blank" rel="noopener">Matheus Sampaio</a>, <a href="https://sites.google.com/site/songchch02/" target="_blank" rel="noopener">Changcheng Song</a></p>
+<p class="p-marks"><span class="pa">Presented at</span> <span class="it nw top"><a href="https://afajof.org/annual-meeting/" target="_blank" rel="noopener">AFA</a></span><span class="dot">&nbsp;·</span> <span class="it nw top">World Bank (2 conferences)</span><span class="dot">&nbsp;·</span> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="pres-4">+3 more</button></p>
+<div class="p-links"><button type="button" class="tg fig-only" data-toggle aria-expanded="false" aria-controls="more-4">Figure</button><button type="button" class="tg tg-more" data-more aria-expanded="false">More</button></div>
+</div>
+<button type="button" class="thumb" data-toggle aria-expanded="false" aria-controls="more-4" aria-label="Show the figure"><img src="site/assets/figs/fig-homeownership-v2.png?v=20261128k" alt="" loading="lazy" decoding="async"></button>
+<div class="panel" id="pres-4" hidden><dl class="kv kv--pres"><div><dt>Conferences (4)</dt><dd><span class="it nw"><a href="https://afajof.org/annual-meeting/" target="_blank" rel="noopener">AFA 2027</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://cear.gsu.edu/event-archives/7th-cear-rsi-household-finance-workshop/" target="_blank" rel="noopener">7th CEAR-RSI Household Finance Workshop 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.worldbank.org/en/events/2026/09/24/8th-world-bank-odi-global-ifs-public-finance-conference" target="_blank" rel="noopener">8th World Bank/ODI Global/IFS Public Finance Conference 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://www.worldbank.org/en/events/2026/04/29/land-and-property-research-conference" target="_blank" rel="noopener">World Bank Land and Property Research Conference 2026*</a></span></dd></div><div><dt>Seminars (2)</dt><dd><span class="it">Workshop on Entrepreneurial Finance and Innovation</span><span class="dot">&nbsp;·</span> <span class="it nw">Florida State University*</span></dd></div></dl><p class="fn">Includes scheduled presentations. * Presented by co-author</p></div>
+<div class="panel panel--more has-fig fig-only" id="more-4" hidden><figure class="fig"><figcaption class="fig-t">Winning a Home Deters Entrepreneurship Among First-Time Homeowners</figcaption><a href="site/assets/figs/fig-homeownership-v2.png?v=20261128k" target="_blank" rel="noopener"><img src="site/assets/figs/fig-homeownership-v2.png?v=20261128k" alt="Winning a Home Deters Entrepreneurship Among First-Time Homeowners" loading="lazy" decoding="async"></a></figure></div>
+</article>
+<p class="fn">Includes scheduled presentations. * Presented by co-author</p>
+</div>
+<div class="grp">
+<h3 class="grp-h">Publication</h3>
+<article class="p" data-group>
+<div class="p-main">
+<h3><a href="https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing" target="_blank" rel="noopener"><span class="t1">Democratizing Venture Capital</span><span class="t2">: Tax Incentives and the Geographic Expansion of Startup Investing</span></a></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a></p>
+<p class="p-venue"><em>NBER Tax Policy and the Economy, Volume 41 (University of Chicago Press)</em>, forthcoming</p>
+<p class="p-marks p-marks--hi"><span class="it hi nw-d"><a href="https://connect.brookings.edu/hutchins-roundup-demographic-venture-capital-tax-breaks-and-more" target="_blank" rel="noopener">Covered by Brookings' Hutchins Roundup</a></span><span class="dot">&nbsp;·</span> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="more-1">+1 more</button></p>
+<p class="p-marks"><span class="pa">Presented at</span> <span class="it top"><a href="https://www.nber.org/conferences/41st-annual-nber-tax-policy-and-economy-conference-2026" target="_blank" rel="noopener">NBER Tax Policy and the Economy Annual Conference 2026</a></span></p>
+<div class="p-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7687918" target="_blank" rel="noopener">SSRN</a><a href="https://www.nber.org/papers/w36039" target="_blank" rel="noopener">NBER WP</a><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="abs-1">Abstract</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="cite-1">Cite</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="more-1">Details</button><button type="button" class="tg tg-more" data-more aria-expanded="false">More</button></div>
+</div>
+<button type="button" class="thumb" data-toggle aria-expanded="false" aria-controls="more-1" aria-label="Show the figure"><img src="site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" alt="" loading="lazy" decoding="async"></button>
+<div class="panel" id="abs-1" hidden><p>Can tax subsidies expand the geographic reach of startup investing? Despite decades of growth, venture capital (VC) remains concentrated in a handful of metropolitan areas, leaving most of the country with limited access to startup financing. We study the 2009–2010 enhancement of the Qualified Small Business Stock (QSBS) program, which eliminated federal capital gains taxes on investments in qualifying startups. By raising the payoff to success, the reform made riskier investments more attractive, including entry into unfamiliar markets. This incentive is especially strong for VC funds. Relative to similarly sized metros that already had VC, the reform raised the probability that a previously unserved metro received VC investment in qualifying sectors by 8 to 10 percentage points. There was no comparable increase in sectors excluded from QSBS or among angel investors, who receive the same tax benefit. Startups in newly served markets performed like those in other non-hub markets, created high-wage jobs, and attracted scientific and technical workers, some from established hubs. Our findings suggest that a sufficiently large subsidy can extend VC into markets it had long bypassed, even with no requirement on where startups are located.</p></div>
+<div class="panel" id="cite-1" hidden><p>Murillo Campello and Guilherme Junqueira, &quot;Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing,&quot; in Tax Policy and the Economy, Volume 41, chap. 2 (University of Chicago Press, forthcoming).</p><div class="cite-b"><button type="button" class="copy" data-copy="Murillo Campello and Guilherme Junqueira, &quot;Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing,&quot; in Tax Policy and the Economy, Volume 41, chap. 2 (University of Chicago Press, forthcoming).">Copy citation</button><button type="button" class="copy" data-copy="@inbook{campello2026democratizing,
+  author    = {Campello, Murillo and Junqueira, Guilherme},
+  title     = {{Democratizing Venture Capital: Tax Incentives and the Geographic Expansion of Startup Investing}},
+  booktitle = {Tax Policy and the Economy, Volume 41},
+  publisher = {University of Chicago Press},
+  year      = {forthcoming},
+  month     = {September},
+  chapter   = {2},
+  url       = {http://www.nber.org/chapters/c15501}
+}">Copy BibTeX</button></div></div>
+<div class="panel panel--more has-fig" id="more-1" hidden><figure class="fig"><figcaption class="fig-t">The 2009–2010 QSBS Tax Subsidy Expansion Caused VC to Reach Previously Unserved Metro Areas</figcaption><a href="site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" target="_blank" rel="noopener"><img src="site/assets/figs/fig-democratizing-vc-v2.png?v=20261128l" alt="The 2009–2010 QSBS Tax Subsidy Expansion Caused VC to Reach Previously Unserved Metro Areas" loading="lazy" decoding="async"></a></figure><div class="panel-text"><dl class="kv"><div><dt>Press and coverage</dt><dd><span class="it nw"><a href="https://connect.brookings.edu/hutchins-roundup-demographic-venture-capital-tax-breaks-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a></span><span class="dot">&nbsp;·</span> <span class="it nw"><a href="https://taxspoc.com/news/3029d88b-8205-47d2-8318-c002dfa11a25" target="_blank" rel="noopener">TaxSpoc</a></span></dd></div></dl></div></div>
+</article>
+</div>
+<div class="grp">
+<h3 class="grp-h">Selected Work in Progress</h3>
+<article class="p p--sm" data-group>
+<div class="p-main">
+<h3><span class="t1">Human Capital and Asset Pledgeability</span><span class="t2">: Evidence from Inventors within Firms</span></h3>
+<p class="p-by">Solo project</p>
+<p class="p-marks"><span class="pa">Presented at</span> <span class="it top"><a href="https://www.nber.org/conferences/innovation-information-initiative-technical-working-group-meeting-fall-2026" target="_blank" rel="noopener">NBER Innovation Information Initiative 2026</a></span><span class="dot">&nbsp;·</span> <span class="it"><a href="https://populationsciences.berkeley.edu/conferences/call-for-submissions-2026-censoc-users-conference/" target="_blank" rel="noopener">Berkeley CenSoc Conference 2026</a></span><span class="dot">&nbsp;·</span> <span class="it nw">University of Florida</span></p>
+<div class="p-links"><a href="https://www.youtube.com/watch?v=OVGmAF4Euvo" target="_blank" rel="noopener">Video</a></div>
+</div>
+</article>
+<article class="p p--sm" data-group>
+<div class="p-main">
+<h3><span class="t1">Venture Capital Mergers and Acquisitions</span></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>, <a href="https://www.blakejackson.info/" target="_blank" rel="noopener">Blake Jackson</a></p>
+</div>
+</article>
+<article class="p p--sm" data-group>
+<div class="p-main">
+<h3><span class="t1">Credit Reporting and the Financing of Small Firms</span></h3>
+<p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a>, <a href="https://sites.google.com/site/spyridonlagaras/" target="_blank" rel="noopener">Spyridon Lagaras</a>, <a href="https://www.joseornelas.com/" target="_blank" rel="noopener">José Renato Ornelas</a>, <a href="https://tuck.dartmouth.edu/faculty/faculty-directory/gabriel-voelcker" target="_blank" rel="noopener">Gabriel Voelcker</a></p>
+<p class="p-note">Approved research project at Banco Central do Brasil.</p>
+</div>
+</article>
+<p class="fn">Includes scheduled presentations. * Presented by co-author</p>
+</div>
+</section>
+<div class="side">
+<section class="wrap sec sec--pres" id="presentations" aria-labelledby="h-pres">
+<div class="sec-head"><h2 class="sec-h" id="h-pres">Presentations</h2></div>
+<div class="g">
+<a class="tile vid s4" href="https://www.youtube.com/watch?v=OVGmAF4Euvo" target="_blank" rel="noopener">
+<span class="vid-src"><span class="vid-org">NBER</span> <span class="vid-k">Innovation Information Initiative, 2026</span></span>
+<span class="vid-t">Human Capital and Asset Pledgeability</span>
+<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 14 16"><path d="M0 0l14 8L0 16z"/></svg></span><span class="vh">Watch the talk</span>
+</a>
+<a class="tile vid s4" href="https://www.youtube.com/watch?v=Y_VkcuL2TbI" target="_blank" rel="noopener">
+<span class="vid-src"><span class="vid-org">NBER</span> <span class="vid-k">New Developments in Long-Term Asset Management, 2026</span></span>
+<span class="vid-t">Tax Incentives and Venture Capital Risk-Taking</span>
+<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 14 16"><path d="M0 0l14 8L0 16z"/></svg></span><span class="vh">Watch the talk</span>
+</a>
+<a class="tile vid s4" href="https://www.youtube.com/watch?v=5ji3nPiLcx8" target="_blank" rel="noopener">
+<span class="vid-src"><span class="vid-org">NBER</span> <span class="vid-k">Innovation Information Initiative, 2025</span></span>
+<span class="vid-t">Measuring Innovation in U.S. Food Markets</span>
+<span class="vid-play" aria-hidden="true"><svg viewBox="0 0 14 16"><path d="M0 0l14 8L0 16z"/></svg></span><span class="vh">Watch the talk</span>
+</a>
+</div>
+<div class="acc" data-group>
+<div class="all-btn"><button type="button" class="tg tg-btn" data-toggle aria-expanded="false" aria-controls="all-pres" data-open="Hide presentations">All presentations</button></div>
+<div class="panel panel--all" id="all-pres" hidden><p class="fn">Includes scheduled presentations. * Presented by co-author</p><dl class="kv kv--pres"><div><dt>2027</dt><dd><p class="sub">Conferences and workshops (3)</p><ul class="pl"><li><a href="https://www.aeaweb.org/conference/" target="_blank" rel="noopener">AEA</a></li><li><a href="https://afajof.org/annual-meeting/" target="_blank" rel="noopener">AFA</a></li><li><a href="https://form.jotform.com/261373711218352" target="_blank" rel="noopener">ESADE Entrepreneurial Finance Conference</a>*</li></ul></dd></div><div><dt>2026</dt><dd><p class="sub">Conferences and workshops (33)</p><ul class="pl"><li><a href="https://www.nber.org/conferences/innovation-information-initiative-technical-working-group-meeting-fall-2026" target="_blank" rel="noopener">NBER Innovation Information Initiative</a> <a href="https://www.youtube.com/watch?v=OVGmAF4Euvo" target="_blank" rel="noopener" class="vlink">Video</a></li><li><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2026" target="_blank" rel="noopener">NBER Public Economics</a>*</li><li><a href="https://www.nber.org/conferences/41st-annual-nber-tax-policy-and-economy-conference-2026" target="_blank" rel="noopener">NBER Tax Policy and the Economy Annual Conference</a></li><li><a href="https://www.nber.org/conferences/new-developments-long-term-asset-management-spring-2026" target="_blank" rel="noopener">NBER New Developments in Long-Term Asset Management, Spring</a> <a href="https://www.youtube.com/watch?v=Y_VkcuL2TbI" target="_blank" rel="noopener" class="vlink">Video</a></li><li><a href="https://www.conftool.com/sfs-cavalcade-2026/sessions.php" target="_blank" rel="noopener">SFS Cavalcade</a></li><li><a href="https://westernfinance-portal.org/conference" target="_blank" rel="noopener">WFA</a></li><li><a href="https://www.conftool.org/firs2026/sessions.php" target="_blank" rel="noopener">FIRS</a></li><li><a href="https://www.conftool.com/efa2026/sessions.php" target="_blank" rel="noopener">EFA</a> (2 papers)</li><li><a href="https://cepr.org/events/event-series/development-economics-symposium/cepr-development-economics-joint-tcd-2026-1" target="_blank" rel="noopener">CEPR Development Economics Symposium</a></li><li><a href="https://cepr.org/events/8th-summer-conference-financial-intermediation-and-corporate-finance" target="_blank" rel="noopener">CEPR Summer Conference on Financial Intermediation and Corporate Finance</a>*</li><li><a href="https://cear.gsu.edu/event-archives/7th-cear-rsi-household-finance-workshop/" target="_blank" rel="noopener">7th CEAR-RSI Household Finance Workshop</a></li><li><a href="https://www.worldbank.org/en/events/2026/09/24/8th-world-bank-odi-global-ifs-public-finance-conference" target="_blank" rel="noopener">8th World Bank/ODI Global/IFS Public Finance Conference</a></li><li><a href="https://abfer.org/events/abfer-events/annual-conference/417:accfp2026" target="_blank" rel="noopener">ABFER</a></li><li><a href="https://cepr.org/events/bank-italycepreief-conference-innovation-and-finance" target="_blank" rel="noopener">BDI–EIEF–CEPR Conference on Finance and Innovation</a></li><li><a href="https://populationsciences.berkeley.edu/conferences/call-for-submissions-2026-censoc-users-conference/" target="_blank" rel="noopener">Berkeley CenSoc Conference</a></li><li><a href="https://escp.eu/events/ccaescpworkshop" target="_blank" rel="noopener">CCA-ESCP Workshop on Fin. Institutions &amp; Corporate Finance</a>*</li><li><a href="https://www.lse.ac.uk/international-inequalities/research/wealth-elites-and-tax-justice/centax" target="_blank" rel="noopener">CenTax Workshop on Capital Gains Tax at LSE</a></li><li><a href="https://www.ifo.de/en/cesifo/event/2026-04-15/cesifo-area-conference-public-economics-2026" target="_blank" rel="noopener">CESifo Area Conference on Public Economics</a></li><li><a href="https://www.ifn.se/en/seminars-and-calendar/ifn-stockholm-conference/2026-firm-competitiveness/" target="_blank" rel="noopener">IFN Stockholm Conference on Firms and Human Capital</a>*</li><li><a href="https://www.business.rutgers.edu/finance-research-conference" target="_blank" rel="noopener">Inaugural Rutgers Finance Research Conference</a>*</li><li><a href="https://www.ssrn.com/index.cfm/en/janda/announcement/?id=19234" target="_blank" rel="noopener">Labor &amp; Finance Conference, Fall</a></li><li><a href="https://wp.lancs.ac.uk/ldwcf/" target="_blank" rel="noopener">Lake District Workshop in Corporate Finance</a>*</li><li><a href="https://sites.google.com/view/lubrafin/home" target="_blank" rel="noopener">Luso-Brazilian Finance Network (Lubrafin) Meeting</a> (2 papers)</li><li><a href="https://northernfinanceassociation.org/" target="_blank" rel="noopener">NFA Conference</a></li><li><a href="https://sfs.org/raps-rcfs-europe-conference-2026/" target="_blank" rel="noopener">RAPS/RCFS Europe Conference</a>*</li><li><a href="https://www.df.uzh.ch/en/news-events/events/2026/2026-SGF-conference.html" target="_blank" rel="noopener">SGF Conference at the University of Zurich</a></li><li><a href="https://www.sole-jole.org/index.php?option=com_content&amp;view=article&amp;id=147:sole-2026-submissions-now-open&amp;catid=23:latest-news" target="_blank" rel="noopener">Society of Labor Economists (SOLE) Meeting</a></li><li><a href="https://oir.site.nthu.edu.tw/p/404-1487-164855.php" target="_blank" rel="noopener">Taiwan Symposium on Innovation Economics and Entrepreneurship</a>*</li><li><a href="https://fbe.unimelb.edu.au/conferences/fdu" target="_blank" rel="noopener">University of Melbourne's Finance Down Under Conference</a></li><li><a href="https://lcc.umn.edu/DIRC" target="_blank" rel="noopener">University of Minnesota Data-Intensive Research Conference</a></li><li><a href="https://foster.uw.edu/faculty-research/academic-departments/finance-and-business-economics/summer-finance-conference/" target="_blank" rel="noopener">University of Washington 7th Finance Conference</a>*</li><li><a href="https://wapfin-stern.weebly.com/" target="_blank" rel="noopener">WAPFIN@Stern</a>*</li><li><a href="https://www.worldbank.org/en/events/2026/04/29/land-and-property-research-conference" target="_blank" rel="noopener">World Bank Land and Property Research Conference</a>*</li></ul><p class="sub">Seminars (18)</p><ul class="pl"><li>Tuck School of Business at Dartmouth</li><li>National University of Singapore</li><li>University College Dublin</li><li>University of Florida</li><li>University of Florida (Economics Dept.)</li><li>Workshop on Entrepreneurial Finance and Innovation</li><li>Collegio Carlo Alberto</li><li>Federal Reserve Board*</li><li>Florida State University*</li><li>Rutgers University*</li><li>Tulane University*</li><li>University of Edinburgh*</li><li>University of Glasgow*</li><li>University of Illinois Urbana-Champaign*</li><li>University of Melbourne*</li><li>University of Miami*</li><li>University of Tennessee*</li><li>Washington University in St. Louis*</li></ul></dd></div><div><dt>2025</dt><dd><p class="sub">Conferences and workshops (15)</p><ul class="pl"><li><a href="https://www.nber.org/conferences/innovation-information-initiative-technical-working-group-meeting-fall-2025" target="_blank" rel="noopener">NBER Innovation Information Initiative</a> <a href="https://www.youtube.com/watch?v=5ji3nPiLcx8" target="_blank" rel="noopener" class="vlink">Video</a></li><li><a href="https://www.nber.org/conferences/place-based-policies-and-entrepreneurship-fall-2025" target="_blank" rel="noopener">NBER Place-Based Policies &amp; Entrepreneurship, Fall</a>*</li><li><a href="https://www.nber.org/conferences/public-economics-program-meeting-fall-2025" target="_blank" rel="noopener">NBER Public Economics, Fall</a>*</li><li><a href="https://www.nber.org/conferences/economic-analysis-business-taxation-spring-2025" target="_blank" rel="noopener">NBER Economic Analysis of Business Taxation, Spring</a>*</li><li><a href="https://drive.google.com/file/d/1-sO1gMD8QtmN0qakvzS66MGGKq0BkfJH/view" target="_blank" rel="noopener">LBS Private Capital Symposium</a></li><li><a href="https://business.uoregon.edu/faculty/departments/finance/conference" target="_blank" rel="noopener">University of Oregon Finance Conference</a></li><li><a href="https://oxfordtax.web.ox.ac.uk/sitefiles/doctoral-conference-2025-programme.pdf" target="_blank" rel="noopener">University of Oxford Centre for Business Taxation Doctoral Conference</a></li><li><a href="https://uncipc.org/wp-content/uploads/2025/06/PERC-Oxford-2025_Materials2.pdf" target="_blank" rel="noopener">University of Oxford Private Equity Research Consortium Symposium</a>*</li><li><a href="https://hecparisentrepreneurship.github.io/" target="_blank" rel="noopener">HEC Paris Entrepreneurship Workshop</a></li><li><a href="https://business.fau.edu/boca-finance-and-real-estate-conference/" target="_blank" rel="noopener">Boca Finance and Real Estate Conference</a></li><li><a href="https://foster.uw.edu/wp-content/uploads/2025/06/evening_schedule.pdf" target="_blank" rel="noopener">Finance Theory Group Summer School Conference</a></li><li><a href="https://www.lacea2025.org/en" target="_blank" rel="noopener">Latin American Economic Association (LACEA) Conference</a></li><li><a href="https://www.ecgi.global/system/files/2025-09/rcf-ecgi-2025-day-1-track-a-programme.pdf" target="_blank" rel="noopener">RCF-ECGI Corporate Finance &amp; Governance Conference</a></li><li><a href="https://workshop-efi.com/student-led-workshop/" target="_blank" rel="noopener">WEFI Student-Led Workshop</a></li><li><a href="https://finance-forum.es/" target="_blank" rel="noopener">Spanish Finance Association's 32nd Finance Forum</a> <span class="hi">(Best Paper of the Conference)</span></li></ul><p class="sub">Seminars (12)</p><ul class="pl"><li>Insper Instituto de Ensino e Pesquisa</li><li>University of São Paulo</li><li>UT San Antonio</li><li>Brazilian Finance Society</li><li>Bank of England*</li><li>Copenhagen Business School*</li><li>CUNEF Universidad*</li><li>ECGI Public Lecture*</li><li>University of Alabama*</li><li>University of Cambridge*</li><li>University of Milan*</li><li>University of Naples Federico II*</li></ul></dd></div></dl><div class="p-links"><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="all-pres">Close the list</button></div></div>
+<div class="all-btn"><button type="button" class="tg tg-btn" data-toggle aria-expanded="false" aria-controls="disc" data-open="Hide discussions">Discussions</button></div>
+<div class="panel panel--all" id="disc" hidden><dl class="kv kv--pres"><div><dt>Discussions (4)</dt><dd><ul class="dl"><li><span class="d-t">“Is C-SALT Harmful to Economic Health?”</span><span class="d-s">by James Hines. CESifo Area Conference on Public Economics, 2026. <a href="https://www.dropbox.com/scl/fi/qfxopjq5lrdpf3ko9qilz/Discussion_Hines_2026_CESifo_Conference.pdf?rlkey=hnv554grxs2eerxaidfc05760&amp;raw=1" target="_blank" rel="noopener" class="vlink">Slides</a></span></li><li><span class="d-t">“Navigating Crowdfunding Security-Type Choices and Their Long-Term Implications”</span><span class="d-s">by Robert Reardon. RCF–ECGI Corporate Finance and Governance Conference, 2025. <a href="https://www.dropbox.com/scl/fi/s6b5hupbv73dszujo9b7a/Discussion_Reardon_ECGI_Stevens_2025.pdf?rlkey=bey3ss5grw47rly1z5bineyu0&amp;raw=1" target="_blank" rel="noopener" class="vlink">Slides</a></span></li><li><span class="d-t">“The Uneven Effects of SEC's Accredited Investor Reform”</span><span class="d-s">by Alina Munteanu. Boca Finance and Real Estate Conference, 2025. <a href="https://www.dropbox.com/scl/fi/nrw8c9hzr4p2qqjuuer3m/Discussion_Munteanu_Boca_2025.pdf?rlkey=tiyh9mo0y8qpwuxi7rd9ras0n&amp;raw=1" target="_blank" rel="noopener" class="vlink">Slides</a></span></li><li><span class="d-t">“Financial Distress Likelihood of European SMEs in Times of Economic Policy Uncertainty”</span><span class="d-s">by F. Hawachi and I. Requeijo. Spanish Finance Association's 32nd Finance Forum, 2025. <a href="https://www.dropbox.com/scl/fi/dv5pq4f9w4o7ogajsxfdv/Discussion_Hawach_Requeijo_32_Fin_Forum.pdf?rlkey=gpr4ph8ruqxhtf5llcjl2vccz&amp;raw=1" target="_blank" rel="noopener" class="vlink">Slides</a></span></li></ul></dd></div></dl></div>
+</div>
+</section>
+<section class="wrap sec sec--service" id="service" aria-labelledby="h-service">
+<div class="sec-head"><h2 class="sec-h" id="h-service">Service</h2></div>
+<ul class="news news--svc">
+<li><span class="d">Journal referee</span><span class="n"><em>Research Policy</em></span></li>
+<li><span class="d">Conference co-organizer</span><span class="n"><a href="https://workshop-efi.com/student-led-workshop/" target="_blank" rel="noopener">WEFI Student-Led Workshop</a>, 2026</span></li>
+<li><span class="d">Session chair</span><span class="n">Corporate Tax Track, <a href="https://www.ifo.de/en/cesifo/event/2026-04-15/cesifo-area-conference-public-economics-2026" target="_blank" rel="noopener">CESifo Area Conference on Public Economics</a>, 2026</span></li>
+</ul>
+</section>
+<section class="wrap sec sec--news" id="news" aria-labelledby="h-news">
+<div class="sec-head"><h2 class="sec-h" id="h-news">News</h2></div>
+<ul class="news">
+<li><span class="d">Dec 2026</span><span class="n"><em>"Democratizing Venture Capital"</em> covered in <a href="https://connect.brookings.edu/hutchins-roundup-demographic-venture-capital-tax-breaks-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a>.</span></li>
+<li><span class="d">Nov 2026</span><span class="n"><em>"Democratizing Venture Capital"</em> released as <a href="https://www.nber.org/papers/w36039" target="_blank" rel="noopener">NBER Working Paper No. 36039</a>.</span></li>
+<li><span class="d">Nov 2026</span><span class="n"><em>"Democratizing Venture Capital"</em> forthcoming in NBER <a href="https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing" target="_blank" rel="noopener">Tax Policy and the Economy</a>, Vol. 41.</span></li>
+<li><span class="d">Sep 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> covered by the editorial board of <a href="https://www.wsj.com/opinion/nber-study-capital-gains-tax-unicorns-investment-ab0095fb" target="_blank" rel="noopener">The Wall Street Journal</a>.</span></li>
+<li><span class="d">Sep 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> featured in the <a href="https://www.nber.org/digest/202609/capital-gains-taxation-and-investor-risk-taking" target="_blank" rel="noopener">NBER Digest</a>.</span></li>
+<li><span class="d">Aug 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> selected as an <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a>.</span></li>
+</ul>
+<ul class="news" id="news-all" hidden>
+<li><span class="d">Aug 2026</span><span class="n">Attended the <a href="https://dseconf.org/" target="_blank" rel="noopener">Econometric Society Summer School in Structural Finance</a>, University of Michigan, Ann Arbor.</span></li>
+<li><span class="d">Jul 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> released as <a href="https://www.nber.org/papers/w35418" target="_blank" rel="noopener">NBER Working Paper No. 35418</a>.</span></li>
+<li><span class="d">Jul 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> covered in <a href="https://connect.brookings.edu/hutchins-roundup-vc-tax-breaks-lower-birth-rates-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a>.</span></li>
+<li><span class="d">May 2026</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> cited in the <a href="https://www.jec.senate.gov/wp-content/uploads/2026/09/f345678d-f8f4-47e2-801c-cacac8d93b7e-crpt-119hrpt649.pdf" target="_blank" rel="noopener">2026 Joint Economic Report of the U.S. Congress</a>.</span></li>
+<li><span class="d">Mar 2026</span><span class="n">Awarded Certificate of Outstanding Merit, University of Florida.</span></li>
+<li><span class="d">Aug 2025</span><span class="n"><em>"Industrial Organization of Private Equity"</em> granted MSCI–Burgiss data access by the PERC.</span></li>
+<li><span class="d">Jul 2025</span><span class="n"><em>"Tax Incentives and VC Risk-Taking"</em> received the Best Paper Award at the 32nd Finance Forum.</span></li>
+</ul>
+<div class="p-links"><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="news-all" data-open="Hide earlier news">Earlier news</button></div>
+</section>
+</div>
+</main>
+<footer class="wrap">
+<div class="foot">
+<p>© 2026 Guilherme Junqueira</p>
+<ul class="foot-links">
+<li><a href="https://www.dropbox.com/scl/fi/8hy57owk2mf6vcoat2vk1/CV_Junqueira_Guilherme.pdf?rlkey=w43lvnootw9a7yeo1e0njb65o&amp;st=yfmffcxb&amp;raw=1" target="_blank" rel="noopener">CV</a></li>
+<li><a href="mailto:gjunqueira@ufl.edu">Email</a></li>
+<li><a href="https://scholar.google.com/citations?user=F6v3Lo8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+<li><a href="https://www.linkedin.com/in/guilhermejunqueira/" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="https://x.com/_GJunqueira" target="_blank" rel="noopener">X</a></li>
+<li><a href="https://warrington.ufl.edu/directory/guilherme-junqueira/" target="_blank" rel="noopener">UF page</a></li>
+</ul>
+</div>
+</footer>
+</div>
+</div>
+<script>
+(function(){
+  function lab(o,on){
+    var alt=o.getAttribute('data-open')||(o.classList.contains('tg-in')?'Show less':'');
+    if(!alt)return;
+    if(!o.hasAttribute('data-closed'))o.setAttribute('data-closed',o.innerHTML);
+    if(on)o.textContent=alt;else o.innerHTML=o.getAttribute('data-closed');
   }
-
-  ReactDOM.createRoot(document.getElementById('root')).render(<Home />);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var c=t.closest('[data-copy]');
+    if(c){
+      var label=c.getAttribute('data-label')||c.textContent;
+      c.setAttribute('data-label',label);
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(c.getAttribute('data-copy')).then(function(){
+          c.textContent='Copied';
+          setTimeout(function(){c.textContent=label;},1500);
+        },function(){});
+      }
+      return;
+    }
+    var m=t.closest('[data-more]');
+    if(m){
+      var art=m.closest('article');
+      if(!art)return;
+      var on=art.getAttribute('data-full')!=='on';
+      if(on)art.setAttribute('data-full','on');else art.removeAttribute('data-full');
+      m.setAttribute('aria-expanded',on?'true':'false');
+      m.textContent=on?'Less':'More';
+      if(!on){
+        var ts=art.querySelectorAll('[data-toggle]');
+        for(var q=0;q<ts.length;q++){
+          var pn=document.getElementById(ts[q].getAttribute('aria-controls'));
+          if(pn)pn.hidden=true;
+          ts[q].setAttribute('aria-expanded','false');
+          lab(ts[q],false);
+        }
+      }
+      return;
+    }
+    var b=t.closest('[data-toggle]');
+    if(!b)return;
+    var id=b.getAttribute('aria-controls');
+    var panel=document.getElementById(id);
+    if(!panel)return;
+    var open=panel.hidden;
+    var all=document.querySelectorAll('[data-toggle]');
+    var group=b.closest('[data-group]');
+    for(var i=0;i<all.length;i++){
+      var o=all[i],oid=o.getAttribute('aria-controls');
+      if(oid===id){
+        o.setAttribute('aria-expanded',open?'true':'false');
+        lab(o,open);
+      }else if(group&&group.contains(o)){
+        o.setAttribute('aria-expanded','false');
+        lab(o,false);
+        var op=document.getElementById(oid);
+        if(op)op.hidden=true;
+      }
+    }
+    panel.hidden=!open;
+  });
+})();
 </script>
 </body>
 </html>
