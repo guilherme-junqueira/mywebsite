@@ -494,6 +494,14 @@ body{margin:0;background:#fff}
 .panel[id^="pres-"] .kv--pres dd .it::before{content:"";position:absolute;left:3px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--fg3)}
 @media (max-width:640px){.panel[id^="pres-"] .kv--pres dd{column-count:1}}
 .page[data-font="gothic"][data-body="medium"] .ha-i{font-weight:700}
+/* Libre Franklin in place of Gothic A1 (Dec 22) */
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:500;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:700;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:italic;font-weight:400;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-400-italic.woff2) format("woff2")}
+.page[data-font="gothic"],.page[data-font="gothic"] *{font-family:"Libre Franklin","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif!important}
+.page[data-font="gothic"][data-body="medium"]{font-weight:400}
 </style>
 <noscript><style>.panel[hidden],.news[hidden]{display:block!important}</style></noscript>
 <!-- Google Analytics -->
