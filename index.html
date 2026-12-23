@@ -572,6 +572,15 @@ body{margin:0;background:#fff}
 #site .foot{position:relative;margin:0;padding:26px 0 30px;border-top:0;font-size:13px;color:#fff}
 #site .foot-links a{font-weight:700;color:#fff;text-decoration-line:underline;text-underline-offset:4px}
 
+/* under the mouse, as measured on nber.org: black titles turn blue; blue, crimson and footer links keep their color and
+   the underline goes from 1px to 3px; white links on the blue turn gold */
+@media (hover:hover){
+  #site .rec-also a:hover,#site .news a:hover,#site .bio-main a:hover,#site .hero-bio a:hover,#site .p-marks .hi a:hover,#site .foot-links a:hover{text-decoration-line:underline;text-decoration-thickness:3px}
+  #site .foot-links a:hover{color:#fff}
+  #site a.vid:hover .vid-src,#site a.vid:hover .vid-org,#site a.vid:hover .vid-t{color:#edae49}
+  #site a.vid:hover .vid-play{background:#edae49}
+}
+
 /* opening band: name and role in white on NBER's blue */
 #site .hero h1{font-family:var(--title);font-weight:700;letter-spacing:-.5px;color:#fff}
 #site .hero-role{font-family:var(--title);font-weight:400;color:#fff}
