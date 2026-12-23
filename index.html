@@ -502,6 +502,111 @@ body{margin:0;background:#fff}
 @font-face{font-family:"Libre Franklin";font-style:italic;font-weight:400;font-display:swap;src:url(site/assets/fonts-libre-franklin/libre-franklin-latin-400-italic.woff2) format("woff2")}
 .page[data-font="gothic"],.page[data-font="gothic"] *{font-family:"Libre Franklin","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif!important}
 .page[data-font="gothic"][data-body="medium"]{font-weight:400}
+/* ---------- NBER look (Dec 23) ----------
+   Colors, type and rules measured on nber.org. Body text is Arimo, the face NBER uses. NBER's titles are in Tiempos, a
+   paid font, so Source Serif 4 stands in for it. Everything is scoped to #site and comes last, so it wins over the
+   options above. To go back: delete this block and the id="site" on .page, and set data-font back to "gothic". */
+@font-face{font-family:"Arimo";font-style:normal;font-weight:400;font-display:swap;src:url(site/assets/fonts-nber-look/arimo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Arimo";font-style:normal;font-weight:700;font-display:swap;src:url(site/assets/fonts-nber-look/arimo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Arimo";font-style:italic;font-weight:400;font-display:swap;src:url(site/assets/fonts-nber-look/arimo-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Arimo";font-style:italic;font-weight:700;font-display:swap;src:url(site/assets/fonts-nber-look/arimo-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(site/assets/fonts-nber-look/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(site/assets/fonts-nber-look/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:700;font-display:swap;src:url(site/assets/fonts-nber-look/source-serif-4-latin-700-normal.woff2) format("woff2")}
+#site{--fg:#000;--fg2:#2d2f33;--fg3:#4e505a;--rule:#bfc0c1;--tile:#f7f7f7;--blue:#025cb9;--btn:#025cb9;--red:#931621;--navy:#001020;--band:linear-gradient(90deg,#025cb9,#4570c9);--title:"Source Serif 4",Georgia,"Times New Roman",serif;font-family:Arimo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+/* the bands run to the edges of the window; clip the width of the scroll bar */
+#site{overflow-x:clip}
+#site a:focus-visible,#site button:focus-visible{border-radius:0}
+
+/* titles */
+#site .sec-h{font-family:var(--title);font-size:27px;line-height:1.17;font-weight:700;letter-spacing:-.5px;color:var(--fg)}
+#site .sec-head{margin:0 0 18px;padding:0 0 12px;border-top:0;border-bottom:1px solid var(--rule)}
+#site .sec{padding-top:40px}
+#site .grp-h{padding:0 0 4px;font-size:17px;font-weight:700;color:var(--red)}
+#site .grp{margin-top:30px}
+#site .sec-head + .grp{margin-top:0}
+#site .grp-h + .p{border-top:0}
+
+/* papers: serif titles with a thin underline, people in crimson, links in bold blue */
+#site .p{padding:14px 0 16px}
+#site .p h3{font-family:var(--title);font-size:20px;line-height:1.3}
+#site .p--sm h3{font-size:18px}
+#site .t1,#site .t2{font-weight:600;letter-spacing:-.2px}
+#site .p h3 a{text-decoration-line:underline;text-decoration-color:currentColor;text-underline-offset:4px}
+#site .p h3 a:hover{color:var(--blue)}
+#site .p-by,#site .p-venue,#site .p-note,#site .p-marks,#site .p-links{font-size:14px;line-height:1.57}
+#site .p-by{margin-top:6px}
+#site .p-by a{font-weight:700;color:var(--red)}
+#site .p-by a:hover{text-decoration-color:currentColor}
+#site .p-links a,#site .tg-in,#site .rec-also a,#site .news a,#site .bio-main a,#site .hero-bio a,#site .p-marks .hi a{font-weight:700;color:var(--blue)}
+#site .rec-also a,#site .news a,#site .bio-main a,#site .hero-bio a,#site .p-marks .hi a{text-decoration-line:underline;text-decoration-color:currentColor}
+#site .p-links .tg{font-weight:700;color:var(--fg3)}
+#site .p-links .tg:hover{color:var(--blue)}
+
+/* small gray capitals, as on NBER's dates and labels */
+#site .ha-l,#site .cta-l,#site .bg-l,#site .pa,#site .news .d,#site .panel .sub{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--fg3)}
+
+/* square corners and flat grays */
+#site .hero-pic,#site .tile,#site .card-img,#site .snap img,#site .panel,#site .fig img{border-radius:0}
+#site .card-img.snap{background:#efeef2}
+#site .card-t{font-size:15px;font-weight:700;color:var(--blue)}
+#site a.card:hover .card-t{text-decoration-line:underline}
+#site .panel{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#site .panel,#site .news,#site .bio-main,#site .hero-bio{color:var(--fg)}
+#site .btn{border:1px solid var(--blue);border-radius:0;background:var(--blue);font-weight:700}
+#site .btn:hover{background:#fff;color:var(--blue);filter:none}
+#site .tg-btn,#site .copy{border:1px solid var(--blue);border-radius:0;font-weight:700;color:var(--blue)}
+#site .tg-btn:hover,#site .copy:hover{background:var(--blue);color:#fff}
+
+/* videos: the blue panels at the foot of NBER's home page */
+#site .vid{background:linear-gradient(90deg,#2466c1,#406fc8);padding:16px 16px 18px;gap:6px}
+#site .vid-src,#site .vid-org{color:#fff}
+#site .vid-src{font-family:var(--title);font-size:16.5px;line-height:1.3;font-weight:600}
+#site .vid-t{font-size:13px;color:#fff}
+#site .vid-play{background:#fff}
+#site .vid-play svg{fill:var(--blue)}
+
+/* footer: a dark band across the page */
+#site footer{position:relative;margin-top:64px}
+#site footer::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--navy)}
+#site .foot{position:relative;margin:0;padding:26px 0 30px;border-top:0;font-size:13px;color:#fff}
+#site .foot-links a{font-weight:700;color:#fff;text-decoration-line:underline;text-underline-offset:4px}
+
+/* opening band: name and role in white on NBER's blue */
+#site .hero h1{font-family:var(--title);font-weight:700;letter-spacing:-.5px;color:#fff}
+#site .hero-role{font-family:var(--title);font-weight:400;color:#fff}
+@media (max-width:899px){
+  #site .hero{padding-top:0}
+  #site .hero-in{grid-template-columns:minmax(0,1fr) 84px;column-gap:16px;align-items:center}
+  #site .hero-text{display:contents}
+  #site .hero-in::before{content:"";grid-column:1/-1;grid-row:1/3;align-self:stretch;background:var(--band);margin:0 calc(50% - 50vw)}
+  #site .hero h1{position:relative;grid-column:1;grid-row:1;margin-top:26px;font-size:34px;line-height:1.1}
+  #site .hero-pic{position:relative;grid-row:1;width:84px;height:105px;margin-top:26px}
+  #site .hero-role{position:relative;grid-row:2;margin:14px 0 24px;font-size:19px}
+  #site .hero-areas{margin-top:20px;font-size:15px}
+  #site .hero-bio{max-width:none}
+}
+@media (min-width:760px){
+  #site .sec-h{font-size:30px}
+  #site .card-s{font-size:13.5px}
+  #site .news{font-size:14px}
+  #site .news li{grid-template-columns:96px minmax(0,1fr)}
+  #site .news--svc li{grid-template-columns:220px minmax(0,1fr)}
+}
+@media (min-width:900px){
+  #site .shell{position:relative}
+  #site .shell::before{content:"";position:absolute;top:0;left:0;right:0;height:208px;background:var(--band)}
+  #site .hero{padding:256px 0 28px}
+  #site .hero h1,#site .hero-role{position:absolute;left:0;right:0;margin:0;text-align:center}
+  #site .hero h1{top:46px;font-size:56px;line-height:1.15}
+  #site .hero-role{top:122px;font-size:24px}
+  #site .hero-pic{margin:0}
+  #site .sec-h.bio-h--main{padding-top:250px}
+  #site .bio-main{max-width:none;padding-top:12px;font-size:16px}
+  #site .cta .btn{font-size:15px;align-self:stretch;text-align:center;padding:11px 16px}
+  #site .cta > a:not(.btn){font-weight:700}
+  #site .shell > footer{grid-column:1/-1}
+}
 </style>
 <noscript><style>.panel[hidden],.news[hidden]{display:block!important}</style></noscript>
 <!-- Google Analytics -->
@@ -514,7 +619,7 @@ body{margin:0;background:#fff}
 </script>
 </head>
 <body>
-<div class="page" data-view="full" data-cols="side" data-density="compact" data-accent="cobalt" data-marks="plain" data-labels="plain" data-rec="compact" data-vid="light" data-bar="off" data-confs="on" data-head="sans" data-figs="off" data-side="light" data-font="gothic" data-titles="strong" data-body="medium">
+<div class="page" id="site" data-view="full" data-cols="side" data-density="compact" data-accent="cobalt" data-marks="plain" data-labels="plain" data-rec="compact" data-vid="light" data-bar="off" data-confs="on" data-head="sans" data-figs="off" data-side="light" data-font="nber" data-titles="strong" data-body="medium">
 <nav class="nav" aria-label="Site">
 <div class="nav-in">
 <a class="nav-name" href="#top">Guilherme Junqueira</a>
