@@ -543,6 +543,12 @@ body{margin:0;background:#fff}
 #site .p-links .tg{font-weight:700;color:var(--fg3)}
 #site .p-links .tg:hover{color:var(--blue)}
 
+/* where a paper was presented: a line of its own, names in bold black */
+#site .p-marks:has(> .pa){margin-top:8px;font-size:15px;color:var(--fg3)}
+#site .p-marks:has(> .pa) .it{font-weight:700;color:var(--fg)}
+#site .p-marks:has(> .pa) .it a:hover{color:var(--blue)}
+#site .p-marks:has(> .pa) .pa{margin-right:3px}
+
 /* small gray capitals, as on NBER's dates and labels */
 #site .ha-l,#site .cta-l,#site .bg-l,#site .pa,#site .news .d,#site .panel .sub{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--fg3)}
 
@@ -581,19 +587,26 @@ body{margin:0;background:#fff}
   #site a.vid:hover .vid-play{background:#edae49}
 }
 
-/* opening band: name and role in white on NBER's blue */
+/* opening band: the portrait set into NBER's blue, name and role in white */
 #site .hero h1{font-family:var(--title);font-weight:700;letter-spacing:-.5px;color:#fff}
 #site .hero-role{font-family:var(--title);font-weight:400;color:#fff}
 @media (max-width:899px){
   #site .hero{padding-top:0}
-  #site .hero-in{grid-template-columns:minmax(0,1fr) 84px;column-gap:16px;align-items:center}
+  #site .hero-in{grid-template-columns:minmax(0,1fr) 112px;column-gap:16px;align-items:center}
   #site .hero-text{display:contents}
   #site .hero-in::before{content:"";grid-column:1/-1;grid-row:1/3;align-self:stretch;background:var(--band);margin:0 calc(50% - 50vw)}
   #site .hero h1{position:relative;grid-column:1;grid-row:1;margin-top:26px;font-size:34px;line-height:1.1}
-  #site .hero-pic{position:relative;grid-row:1;width:84px;height:105px;margin-top:26px}
+  #site .hero-pic{position:relative;grid-row:1/3;align-self:end;width:112px;height:140px;margin:26px 0 -34px;border:3px solid #fff}
   #site .hero-role{position:relative;grid-row:2;margin:14px 0 24px;font-size:19px}
-  #site .hero-areas{margin-top:20px;font-size:15px}
+  #site .hero-areas{grid-column:1;margin-top:18px;font-size:15px}
+  #site .hero-areas .ha-i{display:block}
+  #site .hero-areas .dot{display:none}
   #site .hero-bio{max-width:none}
+}
+@media (max-width:374px){
+  #site .hero-in{grid-template-columns:minmax(0,1fr) 84px}
+  #site .hero-pic{width:84px;height:105px}
+  #site .hero-role{font-size:16px}
 }
 @media (min-width:760px){
   #site .sec-h{font-size:30px}
@@ -604,13 +617,14 @@ body{margin:0;background:#fff}
 }
 @media (min-width:900px){
   #site .shell{position:relative}
-  #site .shell::before{content:"";position:absolute;top:0;left:0;right:0;height:208px;background:var(--band)}
-  #site .hero{padding:256px 0 28px}
-  #site .hero h1,#site .hero-role{position:absolute;left:0;right:0;margin:0;text-align:center}
-  #site .hero h1{top:46px;font-size:56px;line-height:1.15}
-  #site .hero-role{top:122px;font-size:24px}
-  #site .hero-pic{margin:0}
-  #site .sec-h.bio-h--main{padding-top:250px}
+  #site .shell::before{content:"";position:absolute;top:0;left:0;right:0;height:176px;background:var(--band)}
+  #site .hero{padding:48px 0 28px}
+  #site .hero-pic{position:relative;z-index:1;margin:0;outline:4px solid #fff}
+  /* the name and role line up with the text column: 232px bar + 64px gap */
+  #site .hero h1,#site .hero-role{position:absolute;left:max(324px,calc(50% - 232px));margin:0}
+  #site .hero h1{top:44px;font-size:50px;line-height:1.15}
+  #site .hero-role{grid-column:auto;top:110px;font-size:21px}
+  #site .sec-h.bio-h--main{padding-top:208px}
   #site .bio-main{max-width:none;padding-top:12px;font-size:16px}
   #site .cta .btn{font-size:15px;align-self:stretch;text-align:center;padding:11px 16px}
   #site .cta > a:not(.btn){font-weight:700}
