@@ -550,8 +550,10 @@ body{margin:0;background:#fff}
 #site .p-marks:has(> .pa) .it{font-weight:700;color:var(--fg)}
 #site .p-marks:has(> .pa) .it a:hover{color:var(--blue);text-decoration-color:currentColor}
 #site .p-marks .pa{margin-right:3px;white-space:nowrap}
-/* a label and its name move to the next line together */
-@media (min-width:375px){#site .p-marks--hi .hi{display:inline-block}}
+/* coverage, citation, award: a line each, evenly spaced down to "Presented at" */
+#site .p-marks--hi .hi{display:block}
+#site .p-marks--hi .dot{display:none}
+#site .p-marks--hi .hi + .dot + .hi,#site .p-marks--hi + .p-marks:has(> .pa){margin-top:2px}
 
 /* small gray capitals, as on NBER's dates and labels */
 #site .ha-l,#site .cta-l,#site .bg-l,#site .pa,#site .news .d,#site .panel .sub{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--fg3)}
@@ -791,7 +793,7 @@ body{margin:0;background:#fff}
 <h3><a href="https://www.nber.org/books-and-chapters/tax-policy-and-economy-volume-41/democratizing-venture-capital-tax-incentives-and-geographic-expansion-startup-investing" target="_blank" rel="noopener"><span class="t1">Democratizing Venture Capital</span><span class="t2">: Tax Incentives and the Geographic Expansion of Startup Investing</span></a></h3>
 <p class="p-by">with <a href="https://murillocampello.com/" target="_blank" rel="noopener">Murillo Campello</a></p>
 <p class="p-venue"><em>NBER Tax Policy and the Economy, Volume 41 (University of Chicago Press)</em>, forthcoming</p>
-<p class="p-marks p-marks--hi"><span class="it hi nw-d"><span class="pa">Selected as</span> <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a></span><span class="dot">&nbsp;·</span> <span class="it hi nw-d"><span class="pa">Covered by</span> <a href="https://connect.brookings.edu/hutchins-roundup-demographic-venture-capital-tax-breaks-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a></span><span class="dot">&nbsp;·</span> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="more-1">+1 more</button></p>
+<p class="p-marks p-marks--hi"><span class="it hi nw-d"><span class="pa">Selected as</span> <a href="https://www.nber.org/nber-news/featured-working-papers-archive?page=1&amp;perPage=50" target="_blank" rel="noopener">NBER Featured Working Paper</a></span><span class="dot">&nbsp;·</span> <span class="it hi nw-d"><span class="pa">Covered by</span> <a href="https://connect.brookings.edu/hutchins-roundup-demographic-venture-capital-tax-breaks-and-more" target="_blank" rel="noopener">Brookings' Hutchins Roundup</a> <button type="button" class="tg tg-in" data-toggle aria-expanded="false" aria-controls="more-1">+1 more</button></span></p>
 <p class="p-marks"><span class="pa">Presented at</span> <span class="it top"><a href="https://www.nber.org/conferences/41st-annual-nber-tax-policy-and-economy-conference-2026" target="_blank" rel="noopener">NBER Tax Policy and the Economy Annual Conference 2026</a></span></p>
 <div class="p-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7687918" target="_blank" rel="noopener">SSRN</a><a href="https://www.nber.org/papers/w36039" target="_blank" rel="noopener">NBER WP</a><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="abs-1">Abstract</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="cite-1">Cite</button><button type="button" class="tg" data-toggle aria-expanded="false" aria-controls="more-1">Details</button><button type="button" class="tg tg-more" data-more aria-expanded="false">More</button></div>
 </div>
