@@ -527,8 +527,8 @@ body{margin:0;background:#fff}
 #site .sec-head + .grp{margin-top:0}
 #site .grp-h + .p{border-top:0}
 
-/* papers: serif titles with a thin underline, coauthors in black, conferences in crimson. The conferences are the
-   one bold thing under a title, so coverage and the opening buttons keep the regular weight */
+/* papers: serif titles with a thin underline, coauthors and conferences in black, crimson only on the group titles.
+   The conferences are the one bold thing under a title, so coverage and the opening buttons keep the regular weight */
 #site .p{padding:14px 0 16px}
 #site .p h3{font-family:var(--title);font-size:20px;line-height:1.3}
 #site .p--sm h3{font-size:18px}
@@ -547,8 +547,8 @@ body{margin:0;background:#fff}
 
 /* where a paper was presented */
 #site .p-marks:has(> .pa){margin-top:4px;color:var(--fg3)}
-#site .p-marks:has(> .pa) .it{font-weight:700;color:var(--red)}
-#site .p-marks:has(> .pa) .it a:hover{color:var(--red);text-decoration-color:currentColor}
+#site .p-marks:has(> .pa) .it{font-weight:700;color:var(--fg)}
+#site .p-marks:has(> .pa) .it a:hover{color:var(--blue);text-decoration-color:currentColor}
 #site .p-marks:has(> .pa) .pa{margin-right:3px}
 
 /* small gray capitals, as on NBER's dates and labels */
