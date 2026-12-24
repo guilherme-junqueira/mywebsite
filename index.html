@@ -551,7 +551,7 @@ body{margin:0;background:#fff}
 #site .p-marks:has(> .pa) .it a:hover{color:var(--blue);text-decoration-color:currentColor}
 #site .p-marks .pa{margin-right:3px;white-space:nowrap}
 /* a label and its name move to the next line together */
-#site .p-marks--hi .hi{display:inline-block}
+@media (min-width:375px){#site .p-marks--hi .hi{display:inline-block}}
 
 /* small gray capitals, as on NBER's dates and labels */
 #site .ha-l,#site .cta-l,#site .bg-l,#site .pa,#site .news .d,#site .panel .sub{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--fg3)}
