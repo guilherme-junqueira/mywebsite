@@ -557,6 +557,12 @@ body{margin:0;background:#fff}
 /* "Other versions": the links are all it holds, so they look like SSRN and NBER WP */
 #site .panel-text > p a{color:#025cb9;font-weight:700}
 @media (min-width:900px) and (max-width:959px){#site .p-links{column-gap:11px} #site .p-by:not(:has(a ~ a)){white-space:nowrap}}
+/* "Papers presented" and "Papers discussed" on one row; the open list goes below both */
+@media (min-width:600px){
+  #site .acc{display:flex;flex-wrap:wrap;column-gap:12px}
+  #site .acc > .all-btn{margin-top:10px}
+  #site .acc > .panel{order:1;flex:0 0 100%;min-width:0;box-sizing:border-box}
+}
 
 /* small gray capitals, as on NBER's dates and labels */
 #site .ha-l,#site .cta-l,#site .bg-l,#site .pa,#site .news .d,#site .panel .sub{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--fg3)}
